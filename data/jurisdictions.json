@@ -1,0 +1,1739 @@
+{
+  "schema_version": "2.0.0",
+  "generated_from": [
+    "generate_36_lexatlas_mcps.py",
+    "court_hierarchies.py"
+  ],
+  "extensibility_note": "Data-driven registry for all 43 JurisAtlas jurisdictions (including Türkiye / tr with 24 judicial & regulatory modules). To add another jurisdiction, append one object to the jurisdictions array.",
+  "regions": [
+    {
+      "id": "all",
+      "label_en": "All",
+      "label_tr": "Tümü"
+    },
+    {
+      "id": "common_law_eu",
+      "label_en": "Common Law & EU",
+      "label_tr": "Common Law ve AB"
+    },
+    {
+      "id": "eu_member",
+      "label_en": "EU Member States",
+      "label_tr": "AB Üye Devletleri"
+    },
+    {
+      "id": "efta_alpine",
+      "label_en": "EFTA & Alpine",
+      "label_tr": "EFTA ve Alp Ülkeleri"
+    },
+    {
+      "id": "western_balkans",
+      "label_en": "Western Balkans",
+      "label_tr": "Batı Balkanlar"
+    },
+    {
+      "id": "turkiye",
+      "label_en": "Türkiye",
+      "label_tr": "Türkiye"
+    }
+  ],
+  "presets": [
+    {
+      "id": "common_law",
+      "label_en": "Common Law",
+      "label_tr": "Common Law",
+      "codes": [
+        "uk",
+        "us",
+        "au",
+        "nz",
+        "ie"
+      ]
+    },
+    {
+      "id": "eu_uk_ch",
+      "label_en": "EU + UK + CH",
+      "label_tr": "AB + BK + İsviçre",
+      "codes": [
+        "eu",
+        "uk",
+        "ch"
+      ]
+    },
+    {
+      "id": "dach",
+      "label_en": "DACH",
+      "label_tr": "DACH (DE/AT/CH)",
+      "codes": [
+        "de",
+        "at",
+        "ch"
+      ]
+    },
+    {
+      "id": "nordics",
+      "label_en": "Nordics",
+      "label_tr": "İskandinavya",
+      "codes": [
+        "no",
+        "se",
+        "fi",
+        "dk",
+        "is"
+      ]
+    },
+    {
+      "id": "western_balkans",
+      "label_en": "Western Balkans",
+      "label_tr": "Batı Balkanlar",
+      "codes": [
+        "ba",
+        "rs",
+        "me",
+        "mk",
+        "xk",
+        "al"
+      ]
+    },
+    {
+      "id": "tr_eu",
+      "label_en": "Türkiye + EU",
+      "label_tr": "Türkiye + AB",
+      "codes": [
+        "tr",
+        "eu"
+      ]
+    },
+    {
+      "id": "all",
+      "label_en": "All 43",
+      "label_tr": "Tümü (43)",
+      "codes": [
+        "all"
+      ]
+    }
+  ],
+  "jurisdictions": [
+    {
+      "code": "us",
+      "repo": "us-legal-mcp",
+      "name": "United States",
+      "name_tr": "Amerika Birleşik Devletleri",
+      "region": "common_law_eu",
+      "group": "Common Law",
+      "citation_example": "42 U.S.C. § 1983, 17 U.S.C. § 107, 410 U.S. 113, or 21 C.F.R. § 314.50",
+      "legislation": {
+        "name": "United States Code (uscode.house.gov/browse.html) & Electronic Code of Federal Regulations (eCFR API)",
+        "url": "https://uscode.house.gov/browse.html"
+      },
+      "caselaw": {
+        "name": "CourtListener REST API v4 (Free Law Project - Federal & 50 States)",
+        "url": "https://www.courtlistener.com/api/rest/v4/search/"
+      },
+      "courts": [
+        "scotus (US Supreme Court)",
+        "ca1..ca11, cadc, cafc (Federal Circuit Courts)",
+        "State Supreme Courts (50 States)"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "94 U.S. Federal District Courts, U.S. Bankruptcy Courts, U.S. Court of International Trade & State Trial/Superior Courts",
+        "tier_2_appellate_regional": "13 U.S. Circuit Courts of Appeals (1st–11th, D.C., Federal Circuit) & 50 State Intermediate Appellate Courts",
+        "tier_3_supreme_constitutional": "Supreme Court of the United States (SCOTUS) & 50 State Supreme Courts / Courts of Last Resort",
+        "tiered_database_name": "CourtListener / Free Law Project Multi-Tier Federal & State Database (courtlistener.com)",
+        "tiered_database_url": "https://www.courtlistener.com/api/rest/v4/search/"
+      },
+      "domains": [
+        "uscode.house.gov",
+        "www.courtlistener.com"
+      ],
+      "repo_url": "https://github.com/jurisatlas/us-legal-mcp"
+    },
+    {
+      "code": "eu",
+      "repo": "eu-legal-mcp",
+      "name": "European Union & ECHR",
+      "name_tr": "Avrupa Birliği ve AİHM",
+      "region": "common_law_eu",
+      "group": "European Union Supranational",
+      "citation_example": "ECLI:EU:C:2023:123 or CELEX:32016R0679 (GDPR)",
+      "legislation": {
+        "name": "EUR-Lex CELLAR REST/SPARQL API (EU Regulations, Directives, Decisions)",
+        "url": "https://publications.europa.eu/webapi/rdf/sparql"
+      },
+      "caselaw": {
+        "name": "CURIA (CJEU / General Court) & ECHR HUDOC API",
+        "url": "https://hudoc.echr.coe.int/app/query/results"
+      },
+      "courts": [
+        "CJEU (Court of Justice)",
+        "EGC (General Court)",
+        "ECHR Grand Chamber & Chambers"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "National First-Instance Referring Courts (Article 267 TFEU Preliminary References) & EU Specialized Chambers",
+        "tier_2_appellate_regional": "General Court of the European Union (EGC — ECLI:EU:T:*)",
+        "tier_3_supreme_constitutional": "Court of Justice of the European Union (CJEU — ECLI:EU:C:*) & European Court of Human Rights (ECHR)",
+        "tiered_database_name": "EUR-Lex CELLAR SPARQL & InfoCuria / ECHR HUDOC",
+        "tiered_database_url": "https://curia.europa.eu"
+      },
+      "domains": [
+        "publications.europa.eu",
+        "hudoc.echr.coe.int",
+        "curia.europa.eu"
+      ],
+      "repo_url": "https://github.com/jurisatlas/eu-legal-mcp"
+    },
+    {
+      "code": "nz",
+      "repo": "nz-legal-mcp",
+      "name": "New Zealand",
+      "name_tr": "Yeni Zelanda",
+      "region": "common_law_eu",
+      "group": "Common Law",
+      "citation_example": "[2024] NZSC 5 or [2023] NZCA 120",
+      "legislation": {
+        "name": "New Zealand Legislation (legislation.govt.nz)",
+        "url": "https://www.legislation.govt.nz"
+      },
+      "caselaw": {
+        "name": "Courts of New Zealand (courtsofnz.govt.nz) & NZLII",
+        "url": "https://www.courtsofnz.govt.nz"
+      },
+      "courts": [
+        "NZSC (Supreme Court)",
+        "NZCA (Court of Appeal)",
+        "NZHC (High Court)"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "District Court of New Zealand (NZDC), Family Court, Employment Court & Environment Court",
+        "tier_2_appellate_regional": "High Court of New Zealand (NZHC) & Court of Appeal of New Zealand (NZCA)",
+        "tier_3_supreme_constitutional": "Supreme Court of New Zealand / Te Kōti Mana Nui (NZSC)",
+        "tiered_database_name": "Judicial Decisions Online (courtsofnz.govt.nz / districtcourts.govt.nz / nzlii.org)",
+        "tiered_database_url": "https://www.courtsofnz.govt.nz"
+      },
+      "domains": [
+        "www.legislation.govt.nz",
+        "www.courtsofnz.govt.nz",
+        "forms.justice.govt.nz",
+        "www.districtcourts.govt.nz"
+      ],
+      "repo_url": "https://github.com/jurisatlas/nz-legal-mcp"
+    },
+    {
+      "code": "au",
+      "repo": "au-legal-mcp",
+      "name": "Australia",
+      "name_tr": "Avustralya",
+      "region": "common_law_eu",
+      "group": "Common Law",
+      "citation_example": "[2024] HCA 10 or [2023] FCA 105",
+      "legislation": {
+        "name": "Federal Register of Legislation (legislation.gov.au) & AustLII",
+        "url": "https://www.legislation.gov.au"
+      },
+      "caselaw": {
+        "name": "High Court of Australia, Federal Court & NSW Caselaw (caselaw.nsw.gov.au / AustLII)",
+        "url": "https://www.caselaw.nsw.gov.au"
+      },
+      "courts": [
+        "HCA (High Court of Australia)",
+        "FCA (Federal Court)",
+        "NSWCA / NSWSC",
+        "VSC / QSC"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "Federal Circuit and Family Court, State District/County & Magistrates/Local Courts (NSW, VIC, QLD, WA, SA, TAS, ACT, NT)",
+        "tier_2_appellate_regional": "Federal Court of Australia (FCA / FCAFC) & State/Territory Supreme Courts and Courts of Appeal (NSWCA, VSCA, QCA, WASCA, SASCA)",
+        "tier_3_supreme_constitutional": "High Court of Australia (HCA)",
+        "tiered_database_name": "AustLII & State/Federal Caselaw Portals (caselaw.nsw.gov.au / fedcourt.gov.au / hcourt.gov.au)",
+        "tiered_database_url": "https://www.caselaw.nsw.gov.au"
+      },
+      "domains": [
+        "www.legislation.gov.au",
+        "www.caselaw.nsw.gov.au",
+        "www.hcourt.gov.au",
+        "www.fedcourt.gov.au"
+      ],
+      "repo_url": "https://github.com/jurisatlas/au-legal-mcp"
+    },
+    {
+      "code": "uk",
+      "repo": "uk-legal-mcp",
+      "name": "United Kingdom",
+      "name_tr": "Birleşik Krallık",
+      "region": "common_law_eu",
+      "group": "Common Law",
+      "citation_example": "[2024] UKSC 12 or UKPGA 2018/12",
+      "legislation": {
+        "name": "UK Legislation API (legislation.gov.uk) & i.AI Lex API (lex.lab.i.ai.gov.uk)",
+        "url": "https://www.legislation.gov.uk"
+      },
+      "caselaw": {
+        "name": "The National Archives Find Case Law (caselaw.nationalarchives.gov.uk) & Courts and Tribunals Judiciary (judiciary.uk)",
+        "url": "https://caselaw.nationalarchives.gov.uk"
+      },
+      "courts": [
+        "UKSC (Supreme Court)",
+        "EWCA Civ/Crim (Court of Appeal)",
+        "EWHC (High Court)",
+        "Crown & County Courts (judiciary.uk)",
+        "UKUT / UKFTT (Tribunals)"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "County Court, Crown Court, High Court of Justice (EWHC — King's Bench, Chancery, Family, Commercial, Administrative) & First-tier Tribunals (FTT)",
+        "tier_2_appellate_regional": "Court of Appeal of England & Wales (EWCA Civil & Criminal Divisions), Inner House of the Court of Session (Scotland), Court of Appeal in Northern Ireland & Upper Tribunals (UKUT / EAT)",
+        "tier_3_supreme_constitutional": "United Kingdom Supreme Court (UKSC) & Judicial Committee of the Privy Council (JCPC)",
+        "tiered_database_name": "The National Archives Find Case Law (caselaw.nationalarchives.gov.uk) & BAILII",
+        "tiered_database_url": "https://caselaw.nationalarchives.gov.uk"
+      },
+      "domains": [
+        "www.legislation.gov.uk",
+        "caselaw.nationalarchives.gov.uk"
+      ],
+      "repo_url": "https://github.com/jurisatlas/uk-legal-mcp"
+    },
+    {
+      "code": "no",
+      "repo": "no-legal-mcp",
+      "name": "Norway",
+      "name_tr": "Norveç",
+      "region": "efta_alpine",
+      "group": "EEA / EFTA",
+      "citation_example": "HR-2024-123-A or LOV-2005-06-17-62",
+      "legislation": {
+        "name": "Lovdata API (api.lovdata.no) & Lovdata Open Legal Data (lovdata.no)",
+        "url": "https://api.lovdata.no/om-api-tjenesten/"
+      },
+      "caselaw": {
+        "name": "Norges Høyesterett & Lagmannsrettene (lovdata.no / domstol.no)",
+        "url": "https://lovdata.no"
+      },
+      "courts": [
+        "Norges Høyesterett (Supreme Court)",
+        "Lagmannsrettene (6 Courts of Appeal)",
+        "Tingrettene (23 District Courts)",
+        "EFTA Court"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "23 Tingretter (District Courts), Jordskifteretter (Land Consolidation Courts) & Forliksråd",
+        "tier_2_appellate_regional": "6 Lagmannsretter (Borgarting, Eidsivating, Agder, Gulating, Frostating, Hålogaland)",
+        "tier_3_supreme_constitutional": "Norges Høyesterett (Supreme Court of Norway) & EFTA Court",
+        "tiered_database_name": "Lovdata Rettsavgjørelser (Høyesterett, Lagmannsrettene & Tingrettene — lovdata.no)",
+        "tiered_database_url": "https://lovdata.no"
+      },
+      "domains": [
+        "api.lovdata.no",
+        "lovdata.no",
+        "www.domstol.no"
+      ],
+      "repo_url": "https://github.com/jurisatlas/no-legal-mcp"
+    },
+    {
+      "code": "is",
+      "repo": "is-legal-mcp",
+      "name": "Iceland",
+      "name_tr": "İzlanda",
+      "region": "efta_alpine",
+      "group": "EEA / EFTA",
+      "citation_example": "Hrd. 12/2024 or Lög nr. 90/2018",
+      "legislation": {
+        "name": "Alþingi Lagasafn (althingi.is/lagasafn)",
+        "url": "https://www.althingi.is/lagasafn/"
+      },
+      "caselaw": {
+        "name": "Hæstiréttur Íslands (haestirettur.is) & Landsréttur (landsrettur.is)",
+        "url": "https://www.haestirettur.is"
+      },
+      "courts": [
+        "Hæstiréttur (Supreme Court)",
+        "Landsréttur (Court of Appeal)",
+        "EFTA Court"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "8 Héraðsdómstólar (District Courts: Reykjavík, Reykjanes, Vesturland, Vestfirðir, Norðurland vestra, Norðurland eystra, Austurland, Suðurland)",
+        "tier_2_appellate_regional": "Landsréttur (Court of Appeal of Iceland — landsrettur.is)",
+        "tier_3_supreme_constitutional": "Hæstiréttur Íslands (Supreme Court of Iceland — haestirettur.is) & EFTA Court",
+        "tiered_database_name": "Dómstólar Íslands Unified Portal (domstolar.is — Héraðsdómstólar, Landsréttur & Hæstiréttur)",
+        "tiered_database_url": "https://www.domstolar.is"
+      },
+      "domains": [
+        "www.althingi.is",
+        "www.haestirettur.is",
+        "www.domstolar.is",
+        "www.landsrettur.is"
+      ],
+      "repo_url": "https://github.com/jurisatlas/is-legal-mcp"
+    },
+    {
+      "code": "li",
+      "repo": "li-legal-mcp",
+      "name": "Liechtenstein",
+      "name_tr": "Lihtenştayn",
+      "region": "efta_alpine",
+      "group": "EEA / EFTA",
+      "citation_example": "LES 2024, 15 or LGBl. 2024 Nr. 10",
+      "legislation": {
+        "name": "Lilex - Liechtensteinische Gesetzessammlung (gesetze.li)",
+        "url": "https://www.gesetze.li"
+      },
+      "caselaw": {
+        "name": "Liechtensteinische Gerichte (gerichte.li) & Staatsgerichtshof",
+        "url": "https://www.gerichte.li"
+      },
+      "courts": [
+        "Oberster Gerichtshof (OGH)",
+        "Staatsgerichtshof (StGH)",
+        "Verwaltungsgerichtshof (VGH)"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "Fürstliches Landgericht (Princely Court of First Instance in Vaduz)",
+        "tier_2_appellate_regional": "Fürstliches Obergericht (Court of Appeal) & Beschwerdekommission für Verwaltungsangelegenheiten",
+        "tier_3_supreme_constitutional": "Fürstlicher Oberster Gerichtshof (OGH), Staatsgerichtshof (StGH) & Verwaltungsgerichtshof (VGH)",
+        "tiered_database_name": "Entscheidungen der liechtensteinischen Gerichte (gerichtsentscheide.li)",
+        "tiered_database_url": "https://www.gerichtsentscheide.li"
+      },
+      "domains": [
+        "www.gesetze.li",
+        "www.gerichte.li",
+        "www.gerichtsentscheide.li"
+      ],
+      "repo_url": "https://github.com/jurisatlas/li-legal-mcp"
+    },
+    {
+      "code": "ch",
+      "repo": "ch-legal-mcp",
+      "name": "Switzerland",
+      "name_tr": "İsviçre",
+      "region": "efta_alpine",
+      "group": "EFTA",
+      "citation_example": "BGE 149 III 12 or SR 220 (OR/CO)",
+      "legislation": {
+        "name": "Fedlex - Swiss Federal Legislation API (fedlex.admin.ch)",
+        "url": "https://fedlex.data.admin.ch/sparqlendpoint"
+      },
+      "caselaw": {
+        "name": "Entscheidsuche.ch Official MCP & Search Engine (mcp.entscheidsuche.ch / entscheidsuche.ch) & Bundesgericht (bger.ch)",
+        "url": "https://entscheidsuche.ch"
+      },
+      "courts": [
+        "BGer / TF (Federal Supreme Court)",
+        "BVGer (Federal Administrative Court)",
+        "BStGer",
+        "Cantonal Courts (26 Cantons)"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "Bezirksgerichte / Tribunaux de district / Preture & First-Instance Administrative Authorities across 26 Cantons",
+        "tier_2_appellate_regional": "26 Cantonal Supreme & Appellate Courts (Obergerichte / Kantonsgerichte / Tribunaux cantonaux) & Federal Courts (BVGer, BStGer, BPatGer)",
+        "tier_3_supreme_constitutional": "Schweizerisches Bundesgericht / Tribunal fédéral / Tribunale federale (BGer / TF — bger.ch)",
+        "tiered_database_name": "Entscheidsuche.ch Unified Federal & 26-Canton Case Law Aggregator + BGer Eurospider",
+        "tiered_database_url": "https://entscheidsuche.ch"
+      },
+      "domains": [
+        "fedlex.data.admin.ch",
+        "entscheidsuche.ch",
+        "www.bger.ch",
+        "www.bvger.ch"
+      ],
+      "repo_url": "https://github.com/jurisatlas/ch-legal-mcp"
+    },
+    {
+      "code": "ba",
+      "repo": "ba-legal-mcp",
+      "name": "Bosnia and Herzegovina",
+      "name_tr": "Bosna-Hersek",
+      "region": "western_balkans",
+      "group": "Western Balkans",
+      "citation_example": "AP-123/23, 65 0 P 123456 23 Pž or Službeni glasnik BiH br. 10/24",
+      "legislation": {
+        "name": "Official Gazette of BiH (sluzbenilist.ba), Službene novine FBiH & Službeni glasnik RS",
+        "url": "http://www.sluzbenilist.ba"
+      },
+      "caselaw": {
+        "name": "VSTV BiH Central Case Law Database (sudskapraksa.pravosudje.ba), 10 Cantonal Courts in FBiH (katsud-*.pravosudje.ba), 6 District Courts in RS (okruznisud-*.pravosudje.ba), Vrhovni sud FBiH/RS, Sud BiH & Ustavni sud BiH",
+        "url": "https://sudskapraksa.pravosudje.ba"
+      },
+      "courts": [
+        "Ustavni sud BiH & Sud Bosne i Hercegovine",
+        "Vrhovni sud FBiH & Vrhovni sud RS",
+        "10 Kantonalnih sudova u FBiH (Sarajevo, Tuzla, Mostar, Zenica, Bihać, Novi Travnik, Odžak, Goražde, Široki Brijeg, Livno)",
+        "6 Okružnih sudova u RS (Banja Luka, Bijeljina, Doboj, Istočno Sarajevo, Prijedor, Trebinje) & Apelacioni sud Brčko",
+        "Općinski sudovi u FBiH & Osnovni sudovi u RS"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "Općinski sudovi u FBiH (28 Municipal Courts), Osnovni sudovi u RS (19 Basic Courts), Okružni privredni sudovi u RS & Osnovni sud Brčko distrikta BiH",
+        "tier_2_appellate_regional": "10 Kantonalnih sudova u FBiH (1. Unsko-sanski kanton — Kantonalni sud u Bihaću, 2. Posavski kanton — Kantonalni sud u Odžaku, 3. Tuzlanski kanton — Kantonalni sud u Tuzli, 4. Zeničko-dobojski kanton — Kantonalni sud u Zenici, 5. Bosansko-podrinjski kanton — Kantonalni sud u Goraždu, 6. Srednjobosanski kanton — Kantonalni sud u Novom Travniku, 7. Hercegovačko-neretvanski kanton — Kantonalni sud u Mostaru, 8. Zapadnohercegovački kanton — Kantonalni sud u Širokom Brijegu, 9. Kanton Sarajevo — Kantonalni sud u Sarajevu, 10. Kanton 10 — Kantonalni sud u Livnu), 6 Okružnih sudova u RS (Banja Luka, Bijeljina, Doboj, Istočno Sarajevo, Prijedor, Trebinje), Viši privredni sud u Banjoj Luci & Apelacioni sud Brčko distrikta BiH",
+        "tier_3_supreme_constitutional": "Ustavni sud BiH, Sud Bosne i Hercegovine (State Court Appellate & Trial Divisions), Vrhovni sud Federacije BiH & Vrhovni sud Republike Srpske",
+        "tiered_database_name": "VSTV BiH Centralna Baza Sudskih Odluka (sudskapraksa.pravosudje.ba / pravosudje.ba/csd) & Kantonalni/Okružni Sudski Portali",
+        "tiered_database_url": "https://sudskapraksa.pravosudje.ba"
+      },
+      "domains": [
+        "www.sluzbenilist.ba",
+        "sudskapraksa.pravosudje.ba",
+        "katsud-sarajevo.pravosudje.ba",
+        "katsud-tuzla.pravosudje.ba",
+        "katsud-mostar.pravosudje.ba",
+        "katsud-zenica.pravosudje.ba",
+        "katsud-bihac.pravosudje.ba",
+        "katsud-novitravnik.pravosudje.ba",
+        "katsud-odzak.pravosudje.ba",
+        "katsud-gorazde.pravosudje.ba",
+        "katsud-sirokibrijeg.pravosudje.ba",
+        "katsud-livno.pravosudje.ba",
+        "okruznisud-banjaluka.pravosudje.ba",
+        "okruznisud-bijeljina.pravosudje.ba",
+        "okruznisud-doboj.pravosudje.ba",
+        "okruznisud-istocnosarajevo.pravosudje.ba",
+        "okruznisud-prijedor.pravosudje.ba",
+        "okruznisud-trebinje.pravosudje.ba",
+        "apsud-brcko.pravosudje.ba",
+        "vsud-fbih.pravosudje.ba",
+        "vsud-rs.pravosudje.ba",
+        "www.sudbih.gov.ba",
+        "www.ustavnisud.ba"
+      ],
+      "repo_url": "https://github.com/jurisatlas/ba-legal-mcp"
+    },
+    {
+      "code": "rs",
+      "repo": "rs-legal-mcp",
+      "name": "Serbia",
+      "name_tr": "Sırbistan",
+      "region": "western_balkans",
+      "group": "Western Balkans",
+      "citation_example": "Rev 1234/2023 or Službeni glasnik RS br. 12/2024",
+      "legislation": {
+        "name": "Pravno-informacioni sistem Republike Srbije (pravno-informacioni-sistem.rs)",
+        "url": "https://www.pravno-informacioni-sistem.rs"
+      },
+      "caselaw": {
+        "name": "Vrhovni sud Srbije (vrhovni.sud.rs), Ustavni sud (ustavni.sud.rs), PIS Sudska praksa & ECHR",
+        "url": "https://www.vrhovni.sud.rs"
+      },
+      "courts": [
+        "Vrhovni sud Republike Srbije (Supreme Court)",
+        "Ustavni sud Srbije (Constitutional Court)",
+        "Apelacioni sudovi",
+        "Upravni sud"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "Osnovni sudovi (66 Basic Courts), Viši sudovi (25 Higher Courts in first-instance jurisdiction), Privredni sudovi (16 Commercial Courts) & Prekršajni sudovi",
+        "tier_2_appellate_regional": "4 Apelaciona suda (Beograd, Novi Sad, Niš, Kragujevac), Viši sudovi (appellate jurisdiction), Privredni apelacioni sud & Upravni sud Republike Srbije",
+        "tier_3_supreme_constitutional": "Vrhovni sud Republike Srbije (vrhovni.sud.rs) & Ustavni sud Republike Srbije (ustavni.sud.rs)",
+        "tiered_database_name": "Pravno-informacioni sistem RS - Baza sudske prakse (pravno-informacioni-sistem.rs) & Portali Apelacionih Sudova",
+        "tiered_database_url": "https://www.pravno-informacioni-sistem.rs/SlGlasnikPortal/sudska-praksa"
+      },
+      "domains": [
+        "www.pravno-informacioni-sistem.rs",
+        "www.vrhovni.sud.rs",
+        "www.bg.ap.sud.rs",
+        "www.ns.ap.sud.rs",
+        "www.ni.ap.sud.rs",
+        "www.kg.ap.sud.rs",
+        "www.pa.sud.rs",
+        "www.up.sud.rs"
+      ],
+      "repo_url": "https://github.com/jurisatlas/rs-legal-mcp"
+    },
+    {
+      "code": "me",
+      "repo": "me-legal-mcp",
+      "name": "Montenegro",
+      "name_tr": "Karadağ",
+      "region": "western_balkans",
+      "group": "Western Balkans",
+      "citation_example": "Rev.br. 123/24 or Službeni list CG br. 15/2024",
+      "legislation": {
+        "name": "Službeni list Crne Gore (sluzbenilist.me) & Gov.me Legislation",
+        "url": "https://www.sluzbenilist.me"
+      },
+      "caselaw": {
+        "name": "Sudovi Crne Gore - Sudska praksa (sudovi.me), Vrhovni sud CG & Ustavni sud (ustavnisud.me)",
+        "url": "https://sudovi.me"
+      },
+      "courts": [
+        "Vrhovni sud Crne Gore (Supreme Court)",
+        "Ustavni sud Crne Gore (Constitutional Court)",
+        "Apelacioni sud CG",
+        "Upravni sud CG"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "Osnovni sudovi (15 Basic Courts across Montenegro), Privredni sud Crne Gore & Sudovi za prekršaje",
+        "tier_2_appellate_regional": "Viši sud u Podgorici, Viši sud u Bijelom Polju, Apelacioni sud Crne Gore & Upravni sud Crne Gore",
+        "tier_3_supreme_constitutional": "Vrhovni sud Crne Gore & Ustavni sud Crne Gore",
+        "tiered_database_name": "Centralni portal Sudovi Crne Gore - Odluke svih sudova (sudovi.me)",
+        "tiered_database_url": "https://sudovi.me/odluke-sudova"
+      },
+      "domains": [
+        "www.sluzbenilist.me",
+        "sudovi.me"
+      ],
+      "repo_url": "https://github.com/jurisatlas/me-legal-mcp"
+    },
+    {
+      "code": "mk",
+      "repo": "mk-legal-mcp",
+      "name": "North Macedonia",
+      "name_tr": "Kuzey Makedonya",
+      "region": "western_balkans",
+      "group": "Western Balkans",
+      "citation_example": "Рев1.бр.123/2023 or Службен весник на РСМ бр. 20/24",
+      "legislation": {
+        "name": "Služben vesnik na RSM (slvesnik.com.mk) & Akademika / Pravda Legislation",
+        "url": "https://www.slvesnik.com.mk"
+      },
+      "caselaw": {
+        "name": "Sud.mk National Court Decisions Portal (sud.mk), Vrhoven sud (vsrm.mk) & Ustaven sud (ustavensud.mk)",
+        "url": "http://www.sud.mk"
+      },
+      "courts": [
+        "Врховен суд на РСМ (Supreme Court)",
+        "Уставен суд на РСМ (Constitutional Court)",
+        "Апелациони судови",
+        "Управен суд"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "Osnovni sudovi (27 Basic Courts including Osnoven građanski sud Skopje & Osnoven krivičen sud Skopje)",
+        "tier_2_appellate_regional": "4 Apelacioni sudovi (Skopje, Bitola, Gostivar, Štip), Upravni sud & Viš upraven sud",
+        "tier_3_supreme_constitutional": "Vrhoven sud na Republika Severna Makedonija (vsrm.mk) & Ustaven sud na RSM (ustavensud.mk)",
+        "tiered_database_name": "Nacionalen portal na sudski odluki - Sud.mk (All Basic, Appellate, Administrative & Supreme Courts)",
+        "tiered_database_url": "http://www.sud.mk"
+      },
+      "domains": [
+        "www.slvesnik.com.mk",
+        "www.sud.mk",
+        "www.vsrm.mk",
+        "www.asskopje.mk",
+        "www.asbitola.mk",
+        "www.asstip.mk",
+        "www.asgostivar.mk"
+      ],
+      "repo_url": "https://github.com/jurisatlas/mk-legal-mcp"
+    },
+    {
+      "code": "xk",
+      "repo": "xk-legal-mcp",
+      "name": "Kosovo",
+      "name_tr": "Kosova",
+      "region": "western_balkans",
+      "group": "Western Balkans",
+      "citation_example": "AGJ 123/2024 or Ligji Nr. 08/L-123",
+      "legislation": {
+        "name": "Gazeta Zyrtare e Republikës së Kosovës (gzk.rks-gov.net Official Gazette)",
+        "url": "https://gzk.rks-gov.net"
+      },
+      "caselaw": {
+        "name": "Gjykata Supreme e Kosovës (supreme.gjyqesori-rks.org) & Gjykata Kushtetuese (gjk-ks.org)",
+        "url": "https://supreme.gjyqesori-rks.org"
+      },
+      "courts": [
+        "Gjykata Supreme e Kosovës (Supreme Court)",
+        "Gjykata Kushtetuese (Constitutional Court)",
+        "Gjykata e Apelit",
+        "Gjykata Komerciale"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "7 Gjykatat Themelore (Basic Courts: Prishtinë, Prizren, Pejë, Gjilan, Gjakovë, Mitrovicë, Ferizaj) & Gjykata Komerciale (First Instance Chambers)",
+        "tier_2_appellate_regional": "Gjykata e Apelit e Kosovës (Court of Appeals in Prishtinë) & Gjykata Komerciale (Second Instance Chambers)",
+        "tier_3_supreme_constitutional": "Gjykata Supreme e Kosovës (supreme.gjyqesori-rks.org) & Gjykata Kushtetuese (gjk-ks.org)",
+        "tiered_database_name": "Këshilli Gjyqësor i Kosovës - Regjistri i Vendimeve Gjyqësore (gjyqesori-rks.org)",
+        "tiered_database_url": "https://www.gjyqesori-rks.org/aktgjykimet/"
+      },
+      "domains": [
+        "gzk.rks-gov.net",
+        "supreme.gjyqesori-rks.org",
+        "www.gjyqesori-rks.org",
+        "apeli.gjyqesori-rks.org",
+        "komerciale.gjyqesori-rks.org",
+        "prishtine.gjyqesori-rks.org"
+      ],
+      "repo_url": "https://github.com/jurisatlas/xk-legal-mcp"
+    },
+    {
+      "code": "al",
+      "repo": "al-legal-mcp",
+      "name": "Albania",
+      "name_tr": "Arnavutluk",
+      "region": "western_balkans",
+      "group": "Western Balkans",
+      "citation_example": "Vendimi Nr. 123/2024 or Fletorja Zyrtare Nr. 15/2024",
+      "legislation": {
+        "name": "Qendra e Botimeve Zyrtare - QBZ (qbz.gov.al Official Publications Center)",
+        "url": "https://qbz.gov.al"
+      },
+      "caselaw": {
+        "name": "Gjykata e Lartë e Republikës së Shqipërisë (gjykataelarte.gov.al) & Gjykata Kushtetuese (gjk.gov.al)",
+        "url": "https://www.gjykataelarte.gov.al"
+      },
+      "courts": [
+        "Gjykata e Lartë (High / Supreme Court)",
+        "Gjykata Kushtetuese (Constitutional Court)",
+        "Gjykata e Apelit të Juridiksionit të Përgjithshëm"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "Gjykatat e Shkallës së Parë të Juridiksionit të Përgjithshëm (13 District First Instance Courts), Gjykatat Administrative të Shkallës së Parë & GJKKO",
+        "tier_2_appellate_regional": "Gjykata e Apelit të Juridiksionit të Përgjithshëm (Tiranë), Gjykata Administrative e Apelit & Gjykata e Posaçme e Apelit",
+        "tier_3_supreme_constitutional": "Gjykata e Lartë e Republikës së Shqipërisë (gjykataelarte.gov.al) & Gjykata Kushtetuese (gjk.gov.al)",
+        "tiered_database_name": "Portali Gjyqësor Kombëtar Gjykatat.gov.al & Gjykata e Lartë Unifying Decisions",
+        "tiered_database_url": "https://gjykatat.gov.al"
+      },
+      "domains": [
+        "qbz.gov.al",
+        "www.gjykataelarte.gov.al",
+        "gjykatat.gov.al",
+        "www.gjk.gov.al"
+      ],
+      "repo_url": "https://github.com/jurisatlas/al-legal-mcp"
+    },
+    {
+      "code": "at",
+      "repo": "at-legal-mcp",
+      "name": "Austria",
+      "name_tr": "Avusturya",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "ECLI:AT:OGH0002:2024:0010OB00012.24A or BGBl. I Nr. 100/2023",
+      "legislation": {
+        "name": "RIS Open Government Data API (data.bka.gv.at - Bundesrecht & Landesrecht)",
+        "url": "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht"
+      },
+      "caselaw": {
+        "name": "RIS Justiz / VfGH / VwGH / BVwG API (data.bka.gv.at/ris/api/v2.6/Justiz)",
+        "url": "https://data.bka.gv.at/ris/api/v2.6/Justiz"
+      },
+      "courts": [
+        "OGH (Oberster Gerichtshof)",
+        "VfGH (Verfassungsgerichtshof)",
+        "VwGH (Verwaltungsgerichtshof)",
+        "BVwG"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "Bezirksgerichte (BG), Landesgerichte (LG), Handelsgericht Wien & Arbeits- und Sozialgericht Wien",
+        "tier_2_appellate_regional": "4 Oberlandesgerichte (OLG Wien, Graz, Linz, Innsbruck), 9 Landesverwaltungsgerichte (LVwG), Bundesverwaltungsgericht (BVwG) & Bundesfinanzgericht (BFG)",
+        "tier_3_supreme_constitutional": "Oberster Gerichtshof (OGH), Verfassungsgerichtshof (VfGH) & Verwaltungsgerichtshof (VwGH)",
+        "tiered_database_name": "RIS BKA Judikatur API v2.6 (Justiz, VfGH, VwGH, BVwG, LVwG, BFG — data.bka.gv.at)",
+        "tiered_database_url": "https://data.bka.gv.at/ris/api/v2.6/Judikatur"
+      },
+      "domains": [
+        "data.bka.gv.at"
+      ],
+      "repo_url": "https://github.com/jurisatlas/at-legal-mcp"
+    },
+    {
+      "code": "de",
+      "repo": "de-legal-mcp",
+      "name": "Germany",
+      "name_tr": "Almanya",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "ECLI:DE:BGH:2024:100124UVIII_ZR_12.23.0 or BGB § 433",
+      "legislation": {
+        "name": "Gesetze im Internet (gesetze-im-internet.de) & Rechtsinformationen des Bundes",
+        "url": "https://www.gesetze-im-internet.de"
+      },
+      "caselaw": {
+        "name": "Rechtsprechung im Internet & OpenLegalData API (de.openlegaldata.io)",
+        "url": "https://de.openlegaldata.io/api/cases/"
+      },
+      "courts": [
+        "BVerfG",
+        "BGH (Federal Court of Justice)",
+        "BVerwG",
+        "BFH",
+        "BAG",
+        "BSG",
+        "OLG / LG"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "Amtsgerichte (AG), Landgerichte (LG), Verwaltungsgerichte (VG), Arbeitsgerichte (ArbG), Sozialgerichte (SG) & Finanzgerichte (FG)",
+        "tier_2_appellate_regional": "24 Oberlandesgerichte (OLG / KG Berlin), Oberverwaltungsgerichte (OVG / VGH), Landesarbeitsgerichte (LAG) & Landessozialgerichte (LSG) across 16 Bundesländer",
+        "tier_3_supreme_constitutional": "Bundesverfassungsgericht (BVerfG), Bundesgerichtshof (BGH), Bundesverwaltungsgericht (BVerwG), Bundesfinanzhof (BFH), Bundesarbeitsgericht (BAG) & Bundessozialgericht (BSG)",
+        "tiered_database_name": "OpenLegalData.io (AG/LG/OLG/Federal) & Rechtsprechung im Internet + 16 Landesrechtsprechungsdatenbanken",
+        "tiered_database_url": "https://de.openlegaldata.io/api/cases/"
+      },
+      "domains": [
+        "www.gesetze-im-internet.de",
+        "de.openlegaldata.io",
+        "www.rechtsprechung-im-internet.de"
+      ],
+      "repo_url": "https://github.com/jurisatlas/de-legal-mcp"
+    },
+    {
+      "code": "fr",
+      "repo": "fr-legal-mcp",
+      "name": "France",
+      "name_tr": "Fransa",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "ECLI:FR:CCASS:2024:C100123 or Code civil art. 1240",
+      "legislation": {
+        "name": "Légifrance (legifrance.gouv.fr) & Data.gouv.fr LEGI",
+        "url": "https://www.legifrance.gouv.fr"
+      },
+      "caselaw": {
+        "name": "Judilibre (Cour de cassation) & ArianeWeb (Conseil d'État)",
+        "url": "https://www.courdecassation.fr"
+      },
+      "courts": [
+        "Cour de cassation",
+        "Conseil d'État",
+        "Conseil constitutionnel",
+        "Cours d'appel"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "Tribunaux judiciaires (TJ), Tribunaux de commerce, Conseils de prud'hommes & Tribunaux administratifs (TA)",
+        "tier_2_appellate_regional": "36 Cours d'appel (CA — Open Data Judilibre CA) & 9 Cours administratives d'appel (CAA)",
+        "tier_3_supreme_constitutional": "Cour de cassation, Conseil d'État & Conseil constitutionnel",
+        "tiered_database_name": "Judilibre API (Cour de cassation, 36 Cours d'appel & Tribunaux judiciaires) + ArianeWeb (TA/CAA/CE)",
+        "tiered_database_url": "https://www.courdecassation.fr/recherche-judilibre"
+      },
+      "domains": [
+        "www.legifrance.gouv.fr",
+        "www.courdecassation.fr",
+        "www.conseil-etat.fr",
+        "www.conseil-constitutionnel.fr"
+      ],
+      "repo_url": "https://github.com/jurisatlas/fr-legal-mcp"
+    },
+    {
+      "code": "nl",
+      "repo": "nl-legal-mcp",
+      "name": "Netherlands",
+      "name_tr": "Hollanda",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "ECLI:NL:HR:2024:100 or BW Boek 6 Art. 162",
+      "legislation": {
+        "name": "Wetten.overheid.nl (KOOP Open Data SRU API)",
+        "url": "https://zoekservice.overheid.nl/sru/Search"
+      },
+      "caselaw": {
+        "name": "Rechtspraak.nl Open Data API (data.rechtspraak.nl)",
+        "url": "https://data.rechtspraak.nl/uitspraken/zoeken"
+      },
+      "courts": [
+        "Hoge Raad (Supreme Court)",
+        "Raad van State",
+        "Gerechtshoven",
+        "Rechtbanken"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "11 Rechtbanken (Amsterdam, Rotterdam, Den Haag, Midden-Nederland, Oost-Brabant, Gelderland, Noord-Holland, Noord-Nederland, Overijssel, Limburg, Zeeland-West-Brabant)",
+        "tier_2_appellate_regional": "4 Gerechtshoven (Amsterdam, Arnhem-Leeuwarden, Den Haag, 's-Hertogenbosch), Centrale Raad van Beroep (CRvB) & College van Beroep voor het bedrijfsleven (CBb)",
+        "tier_3_supreme_constitutional": "Hoge Raad der Nederlanden (HR) & Afdeling bestuursrechtspraak van de Raad van State (RVS)",
+        "tiered_database_name": "Rechtspraak.nl Open Data API (All 11 Rechtbanken, 4 Gerechtshoven & Hoge Raad)",
+        "tiered_database_url": "https://data.rechtspraak.nl/uitspraken/zoeken"
+      },
+      "domains": [
+        "zoekservice.overheid.nl",
+        "data.rechtspraak.nl"
+      ],
+      "repo_url": "https://github.com/jurisatlas/nl-legal-mcp"
+    },
+    {
+      "code": "pl",
+      "repo": "pl-legal-mcp",
+      "name": "Poland",
+      "name_tr": "Polonya",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "I CSK 123/23 or Dz.U. 2024 poz. 100",
+      "legislation": {
+        "name": "Sejm ELI Official REST API (api.sejm.gov.pl/eli)",
+        "url": "https://api.sejm.gov.pl/eli/acts/search"
+      },
+      "caselaw": {
+        "name": "SAOS Open Case Law REST API (saos.org.pl/api/search/judgments)",
+        "url": "https://www.saos.org.pl/api/search/judgments"
+      },
+      "courts": [
+        "Sąd Najwyższy (Supreme Court)",
+        "Trybunał Konstytucyjny",
+        "NSA (Supreme Administrative Court)",
+        "Common Courts"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "Sądy Rejonowe (318 District Courts), Sądy Okręgowe (47 Regional Courts in 1st instance) & Wojewódzkie Sądy Administracyjne (16 WSA)",
+        "tier_2_appellate_regional": "11 Sądów Apelacyjnych (Warszawa, Kraków, Wrocław, Poznań, Gdańsk, Katowice, Łódź, Lublin, Białystok, Rzeszów, Szczecin) & Sądy Okręgowe (Appellate divisions)",
+        "tier_3_supreme_constitutional": "Sąd Najwyższy (SN), Naczelny Sąd Administracyjny (NSA) & Trybunał Konstytucyjny (TK)",
+        "tiered_database_name": "SAOS Open API & Portal Orzeczeń Sądów Powszechnych (orzeczenia.ms.gov.pl — Rejonowe, Okręgowe & Apelacyjne)",
+        "tiered_database_url": "https://www.saos.org.pl/api/search/judgments"
+      },
+      "domains": [
+        "api.sejm.gov.pl",
+        "www.saos.org.pl",
+        "orzeczenia.ms.gov.pl",
+        "orzeczenia.nsa.gov.pl"
+      ],
+      "repo_url": "https://github.com/jurisatlas/pl-legal-mcp"
+    },
+    {
+      "code": "es",
+      "repo": "es-legal-mcp",
+      "name": "Spain",
+      "name_tr": "İspanya",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "ECLI:ES:TS:2024:150 or BOE-A-2024-1234",
+      "legislation": {
+        "name": "BOE Datos Abiertos REST API (boe.es/datosabiertos)",
+        "url": "https://www.boe.es/datosabiertos/api/legislacion-consolidada"
+      },
+      "caselaw": {
+        "name": "CENDOJ (Poder Judicial) & Tribunal Constitucional / ECLI Spain",
+        "url": "https://www.poderjudicial.es/search/indexAN.jsp"
+      },
+      "courts": [
+        "Tribunal Supremo",
+        "Tribunal Constitucional",
+        "Audiencia Nacional",
+        "TSJ"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "Juzgados de Primera Instancia e Instrucción, Juzgados de lo Mercantil, de lo Penal, de lo Social & de lo Contencioso-Administrativo",
+        "tier_2_appellate_regional": "50 Audiencias Provinciales, 17 Tribunales Superiores de Justicia (TSJ of Autonomous Communities) & Audiencia Nacional (AN)",
+        "tier_3_supreme_constitutional": "Tribunal Supremo (TS) & Tribunal Constitucional de España (TC)",
+        "tiered_database_name": "CENDOJ (Centro de Documentación Judicial — TS, AN, 17 TSJ, 50 Audiencias Provinciales & Juzgados)",
+        "tiered_database_url": "https://www.poderjudicial.es/search/indexAN.jsp"
+      },
+      "domains": [
+        "www.boe.es",
+        "www.poderjudicial.es",
+        "hj.tribunalconstitucional.es"
+      ],
+      "repo_url": "https://github.com/jurisatlas/es-legal-mcp"
+    },
+    {
+      "code": "se",
+      "repo": "se-legal-mcp",
+      "name": "Sweden",
+      "name_tr": "İsveç",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "NJA 2024 s. 10 or SFS 2024:12",
+      "legislation": {
+        "name": "Riksdagen Open Data JSON API (data.riksdagen.se - Svensk författningssamling SFS)",
+        "url": "https://data.riksdagen.se/dokumentlista/"
+      },
+      "caselaw": {
+        "name": "Domstolsverket (domstol.se / Lagrummet Rättsfallsdatabas)",
+        "url": "https://rattsinfosok.domstol.se"
+      },
+      "courts": [
+        "Högsta domstolen (HD)",
+        "Högsta förvaltningsdomstolen (HFD)",
+        "Hovrätterna"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "48 Tingsrätter (District Courts), 12 Förvaltningsrätter (Administrative Courts) & Mark- och miljödomstolar",
+        "tier_2_appellate_regional": "6 Hovrätter (Svea, Göta, Skåne och Blekinge, Västra Sverige, Nedre Norrland, Övre Norrland) & 4 Kammarrätter (Stockholm, Göteborg, Sundsvall, Jönköping)",
+        "tier_3_supreme_constitutional": "Högsta domstolen (HD), Högsta förvaltningsdomstolen (HFD), Arbetsdomstolen & Mark- och miljööverdomstolen",
+        "tiered_database_name": "Domstolsverket Vägledande avgöranden (rattspraxis.etjanst.domstol.se — HD, HFD, Hovrätter & Kammarrätter)",
+        "tiered_database_url": "https://rattspraxis.etjanst.domstol.se"
+      },
+      "domains": [
+        "data.riksdagen.se",
+        "rattsinfosok.domstol.se",
+        "rattspraxis.etjanst.domstol.se"
+      ],
+      "repo_url": "https://github.com/jurisatlas/se-legal-mcp"
+    },
+    {
+      "code": "fi",
+      "repo": "fi-legal-mcp",
+      "name": "Finland",
+      "name_tr": "Finlandiya",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "KKO:2024:15 or 731/1999",
+      "legislation": {
+        "name": "Finlex Open Data API (finlex.fi / data.finlex.fi)",
+        "url": "https://www.finlex.fi"
+      },
+      "caselaw": {
+        "name": "Finlex Oikeuskäytäntö (KKO Supreme Court & KHO Supreme Administrative Court)",
+        "url": "https://www.finlex.fi/fi/oikeus/"
+      },
+      "courts": [
+        "Korkein oikeus (KKO)",
+        "Korkein hallinto-oikeus (KHO)",
+        "Hovioikeudet"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "20 Käräjäoikeudet (District Courts), 6 Hallinto-oikeudet (Regional Administrative Courts) & Markkinaoikeus (Market Court)",
+        "tier_2_appellate_regional": "5 Hovioikeudet (Courts of Appeal: Helsinki, Turku, Vaasa, Itä-Suomi, Rovaniemi) & Vakuutusoikeus",
+        "tier_3_supreme_constitutional": "Korkein oikeus (KKO — Supreme Court) & Korkein hallinto-oikeus (KHO — Supreme Administrative Court)",
+        "tiered_database_name": "Finlex Oikeuskäytäntö (finlex.fi/fi/oikeus — KKO, KHO, Hovioikeudet & Hallinto-oikeudet)",
+        "tiered_database_url": "https://www.finlex.fi/fi/oikeus/"
+      },
+      "domains": [
+        "www.finlex.fi"
+      ],
+      "repo_url": "https://github.com/jurisatlas/fi-legal-mcp"
+    },
+    {
+      "code": "dk",
+      "repo": "dk-legal-mcp",
+      "name": "Denmark",
+      "name_tr": "Danimarka",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "UfR 2024.123 H or LBK nr 100",
+      "legislation": {
+        "name": "Retsinformation Open Data API (retsinformation.dk)",
+        "url": "https://www.retsinformation.dk"
+      },
+      "caselaw": {
+        "name": "Domsdatabasen (domsdatabasen.dk) & Højesteret (domstol.dk)",
+        "url": "https://domsdatabasen.dk"
+      },
+      "courts": [
+        "Højesteret (Supreme Court)",
+        "Landsretterne (Østre & Vestre)",
+        "Sø- og Handelsretten"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "24 Byretter (District Courts) & Sø- og Handelsretten (Maritime and Commercial High Court)",
+        "tier_2_appellate_regional": "Østre Landsret (High Court of Eastern Denmark) & Vestre Landsret (High Court of Western Denmark)",
+        "tier_3_supreme_constitutional": "Højesteret (Supreme Court of Denmark)",
+        "tiered_database_name": "Domsdatabasen (domsdatabasen.dk — Byretter, Østre/Vestre Landsret, Sø- og Handelsretten & Højesteret)",
+        "tiered_database_url": "https://domsdatabasen.dk"
+      },
+      "domains": [
+        "www.retsinformation.dk",
+        "domsdatabasen.dk"
+      ],
+      "repo_url": "https://github.com/jurisatlas/dk-legal-mcp"
+    },
+    {
+      "code": "ie",
+      "repo": "ie-legal-mcp",
+      "name": "Ireland",
+      "name_tr": "İrlanda",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "[2024] IESC 10 or [2024] IECA 45",
+      "legislation": {
+        "name": "electronic Irish Statute Book (irishstatutebook.ie) & Oireachtas Open Data API",
+        "url": "https://api.oireachtas.ie/v1/legislation"
+      },
+      "caselaw": {
+        "name": "Courts Service of Ireland Judgments (courts.ie)",
+        "url": "https://www.courts.ie/judgments"
+      },
+      "courts": [
+        "IESC (Supreme Court)",
+        "IECA (Court of Appeal)",
+        "IEHC (High Court)"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "District Court of Ireland, Circuit Court of Ireland & High Court of Ireland (IEHC)",
+        "tier_2_appellate_regional": "Court of Appeal of Ireland (IECA — Civil & Criminal)",
+        "tier_3_supreme_constitutional": "Supreme Court of Ireland / Cúirt Uachtarach na hÉireann (IESC)",
+        "tiered_database_name": "Courts Service of Ireland Judgments Registry (courts.ie/judgments — IEHC, IECA, IESC)",
+        "tiered_database_url": "https://www.courts.ie/judgments"
+      },
+      "domains": [
+        "api.oireachtas.ie",
+        "www.courts.ie"
+      ],
+      "repo_url": "https://github.com/jurisatlas/ie-legal-mcp"
+    },
+    {
+      "code": "be",
+      "repo": "be-legal-mcp",
+      "name": "Belgium",
+      "name_tr": "Belçika",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "ECLI:BE:CASS:2024:ARR.20240115 or Moniteur Belge",
+      "legislation": {
+        "name": "Justel / Belgian Official Gazette (ejustice.just.fgov.be)",
+        "url": "https://www.ejustice.just.fgov.be"
+      },
+      "caselaw": {
+        "name": "Juportal (juportal.be - Cour de cassation / Hof van Cassatie & Constitutional Court)",
+        "url": "https://juportal.be"
+      },
+      "courts": [
+        "Cour de cassation / Hof van Cassatie",
+        "Cour constitutionnelle / Grondwettelijk Hof",
+        "Conseil d'État / Raad van State"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "Tribunaux de première instance / Rechtbanken van eerste aanleg, Tribunaux de l'entreprise / Ondernemingsrechtbanken & Tribunaux du travail / Arbeidsrechtbanken",
+        "tier_2_appellate_regional": "5 Cours d'appel / Hoven van beroep (Bruxelles/Brussel, Liège, Mons, Gent, Antwerpen) & 5 Cours du travail / Arbeidshoven",
+        "tier_3_supreme_constitutional": "Cour de cassation / Hof van Cassatie, Cour constitutionnelle / Grondwettelijk Hof & Conseil d'État / Raad van State",
+        "tiered_database_name": "Juportal (juportal.be — First Instance, 5 Courts of Appeal & Court of Cassation)",
+        "tiered_database_url": "https://juportal.be"
+      },
+      "domains": [
+        "www.ejustice.just.fgov.be",
+        "juportal.be",
+        "www.raadvst-consetat.be"
+      ],
+      "repo_url": "https://github.com/jurisatlas/be-legal-mcp"
+    },
+    {
+      "code": "lu",
+      "repo": "lu-legal-mcp",
+      "name": "Luxembourg",
+      "name_tr": "Lüksemburg",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "ECLI:LU:CASS:2024:10 or Legilux Mémorial A",
+      "legislation": {
+        "name": "Legilux Official Legislation Portal (legilux.public.lu - ELI)",
+        "url": "https://legilux.public.lu"
+      },
+      "caselaw": {
+        "name": "Justice.public.lu Jurisprudence (Cour supérieure de justice & Cour administrative)",
+        "url": "https://justice.public.lu/fr/jurisprudence.html"
+      },
+      "courts": [
+        "Cour de cassation",
+        "Cour constitutionnelle",
+        "Cour administrative",
+        "Cour d'appel"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "3 Justices de paix (Luxembourg, Esch-sur-Alzette, Diekirch), 2 Tribunaux d'arrondissement & Tribunal administratif",
+        "tier_2_appellate_regional": "Cour d'appel (Chambres civiles, commerciales, criminelles et sociales) & Cour administrative",
+        "tier_3_supreme_constitutional": "Cour de cassation (Cour supérieure de justice) & Cour constitutionnelle du Grand-Duché de Luxembourg",
+        "tiered_database_name": "JuCha / Justice.public.lu Base de Jurisprudence (Judiciaire, Administratif & Constitutionnel)",
+        "tiered_database_url": "https://justice.public.lu/fr/jurisprudence.html"
+      },
+      "domains": [
+        "legilux.public.lu",
+        "justice.public.lu"
+      ],
+      "repo_url": "https://github.com/jurisatlas/lu-legal-mcp"
+    },
+    {
+      "code": "it",
+      "repo": "it-legal-mcp",
+      "name": "Italy",
+      "name_tr": "İtalya",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "ECLI:IT:CASS:2024:1234CIV or Legge 241/1990",
+      "legislation": {
+        "name": "Normattiva - Portale della Legge Vigente (normattiva.it)",
+        "url": "https://www.normattiva.it"
+      },
+      "caselaw": {
+        "name": "Corte di Cassazione (Italgiure), Corte Costituzionale & Giustizia Amministrativa",
+        "url": "https://www.cortecostituzionale.it"
+      },
+      "courts": [
+        "Corte Suprema di Cassazione",
+        "Corte Costituzionale",
+        "Consiglio di Stato"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "Tribunali Ordinari, Giudici di Pace & Tribunali Amministrativi Regionali (TAR across 20 Regions)",
+        "tier_2_appellate_regional": "26 Corti d'Appello, Corti di Giustizia Tributaria di secondo grado & Consiglio di Giustizia Amministrativa",
+        "tier_3_supreme_constitutional": "Corte Suprema di Cassazione, Consiglio di Stato & Corte Costituzionale",
+        "tiered_database_name": "ItalgiureWeb / Banca Dati di Merito (Tribunali & Corti d'Appello), Giustizia Amministrativa (TAR/CdS) & Corte Costituzionale",
+        "tiered_database_url": "https://www.giustizia-amministrativa.it"
+      },
+      "domains": [
+        "www.normattiva.it",
+        "www.cortecostituzionale.it",
+        "www.giustizia-amministrativa.it",
+        "www.italgiure.giustizia.it"
+      ],
+      "repo_url": "https://github.com/jurisatlas/it-legal-mcp"
+    },
+    {
+      "code": "pt",
+      "repo": "pt-legal-mcp",
+      "name": "Portugal",
+      "name_tr": "Portekiz",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "ECLI:PT:STJ:2024:123.22.0T8LSB.L1.S1 or Diário da República",
+      "legislation": {
+        "name": "Diário da República Eletrónico (diariodarepublica.pt)",
+        "url": "https://diariodarepublica.pt"
+      },
+      "caselaw": {
+        "name": "DGSI Bases Jurídico-Documentais (dgsi.pt) & Jurisprudência CSTJ/TC",
+        "url": "http://www.dgsi.pt"
+      },
+      "courts": [
+        "Supremo Tribunal de Justiça (STJ)",
+        "Tribunal Constitucional",
+        "Supremo Tribunal Administrativo (STA)",
+        "Tribunais da Relação"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "23 Tribunais Judiciais de Comarca & Tribunais Administrativos e Fiscais de Círculo (TAF)",
+        "tier_2_appellate_regional": "5 Tribunais da Relação (Lisboa, Porto, Coimbra, Évora, Guimarães) & 2 Tribunais Centrais Administrativos (TCA Sul & TCA Norte)",
+        "tier_3_supreme_constitutional": "Supremo Tribunal de Justiça (STJ), Supremo Tribunal Administrativo (STA) & Tribunal Constitucional (TC)",
+        "tiered_database_name": "DGSI Bases Jurídico-Documentais (dgsi.pt — STJ, STA, 5 Tribunais da Relação & 2 TCA)",
+        "tiered_database_url": "http://www.dgsi.pt"
+      },
+      "domains": [
+        "diariodarepublica.pt",
+        "www.dgsi.pt",
+        "www.tribunalconstitucional.pt"
+      ],
+      "repo_url": "https://github.com/jurisatlas/pt-legal-mcp"
+    },
+    {
+      "code": "ee",
+      "repo": "ee-legal-mcp",
+      "name": "Estonia",
+      "name_tr": "Estonya",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "ECLI:EE:RK:2024:1.23.4567 or RT I, 01.01.2024, 1",
+      "legislation": {
+        "name": "Riigi Teataja Open API (riigiteataja.ee)",
+        "url": "https://www.riigiteataja.ee/api"
+      },
+      "caselaw": {
+        "name": "Riigikohus (Supreme Court of Estonia - riigikohus.ee) & Riigi Teataja Kohtulahendid",
+        "url": "https://www.riigikohus.ee"
+      },
+      "courts": [
+        "Riigikohus (Supreme Court)",
+        "Ringkonnakohtud (Circuit Courts)",
+        "Halduskohtud"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "4 Maakohtud (Harju, Tartu, Viru, Pärnu County Courts) & 2 Halduskohtud (Tallinn & Tartu Administrative Courts)",
+        "tier_2_appellate_regional": "2 Ringkonnakohtud (Tallinna Ringkonnakohus & Tartu Ringkonnakohus — Circuit Courts of Appeal)",
+        "tier_3_supreme_constitutional": "Riigikohus (Supreme Court of Estonia — Civil, Criminal, Administrative & Constitutional Review Chambers)",
+        "tiered_database_name": "Riigi Teataja Kohtulahendid (riigiteataja.ee — All County, Administrative, Circuit & Supreme Court Judgments)",
+        "tiered_database_url": "https://www.riigiteataja.ee/kohtulahendid/"
+      },
+      "domains": [
+        "www.riigiteataja.ee",
+        "www.riigikohus.ee"
+      ],
+      "repo_url": "https://github.com/jurisatlas/ee-legal-mcp"
+    },
+    {
+      "code": "lv",
+      "repo": "lv-legal-mcp",
+      "name": "Latvia",
+      "name_tr": "Letonya",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "ECLI:LV:AT:2024:0101.SKC000124 or Likumi.lv",
+      "legislation": {
+        "name": "Likumi.lv Official Legislation Portal (Latvijas Vēstnesis)",
+        "url": "https://likumi.lv"
+      },
+      "caselaw": {
+        "name": "Latvijas Tiesu Portāls (eli.tiesas.lv / at.gov.lv) & Satversmes tiesa",
+        "url": "https://www.at.gov.lv"
+      },
+      "courts": [
+        "Augstākā tiesa (Senāts)",
+        "Satversmes tiesa (Constitutional Court)",
+        "Apgabaltiesas"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "9 Rajona (pilsētas) tiesas (District/City Courts) & Administratīvā rajona tiesa",
+        "tier_2_appellate_regional": "5 Apgabaltiesas (Rīgas, Kurzemes, Latgales, Vidzemes, Zemgales Regional Courts) & Administratīvā apgabaltiesa",
+        "tier_3_supreme_constitutional": "Augstākā tiesa / Senāts (Supreme Court of Latvia) & Satversmes tiesa (Constitutional Court)",
+        "tiered_database_name": "Latvijas Tiesu Portāls (eli.tiesas.lv — Anonymized Judgments of District, Regional & Supreme Courts)",
+        "tiered_database_url": "https://eli.tiesas.lv"
+      },
+      "domains": [
+        "likumi.lv",
+        "www.at.gov.lv",
+        "eli.tiesas.lv"
+      ],
+      "repo_url": "https://github.com/jurisatlas/lv-legal-mcp"
+    },
+    {
+      "code": "lt",
+      "repo": "lt-legal-mcp",
+      "name": "Lithuania",
+      "name_tr": "Litvanya",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "ECLI:LT:LAT:2024:e3K300124 or TAR",
+      "legislation": {
+        "name": "Teisės aktų registras (e-tar.lt Open API)",
+        "url": "https://www.e-tar.lt"
+      },
+      "caselaw": {
+        "name": "LITEko Court Judgments Search (liteko.teismai.lt) & LAT / LVAT",
+        "url": "https://liteko.teismai.lt/viesasprendimupaieska/"
+      },
+      "courts": [
+        "Lietuvos Aukščiausiasis Teismas (LAT)",
+        "Konstitucinis Teismas",
+        "Lietuvos vyriausiasis administracinis teismas (LVAT)"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "12 Apylinkės teismai (District Courts) & 2 Regionų administraciniai teismai",
+        "tier_2_appellate_regional": "5 Apygardos teismai (Regional Courts: Vilnius, Kaunas, Klaipėda, Šiauliai, Panevėžys) & Lietuvos apeliacinis teismas (Court of Appeal of Lithuania)",
+        "tier_3_supreme_constitutional": "Lietuvos Aukščiausiasis Teismas (LAT), Lietuvos vyriausiasis administracinis teismas (LVAT) & Konstitucinis Teismas",
+        "tiered_database_name": "LITEKO Vieša teismų sprendimų paieška (liteko.teismai.lt — All District, Regional, Appellate & Supreme Courts)",
+        "tiered_database_url": "https://liteko.teismai.lt/viesasprendimupaieska/"
+      },
+      "domains": [
+        "www.e-tar.lt",
+        "liteko.teismai.lt"
+      ],
+      "repo_url": "https://github.com/jurisatlas/lt-legal-mcp"
+    },
+    {
+      "code": "cz",
+      "repo": "cz-legal-mcp",
+      "name": "Czechia",
+      "name_tr": "Çekya",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "ECLI:CZ:NS:2024:21.CDO.123.2023.1 or 89/2012 Sb.",
+      "legislation": {
+        "name": "e-Sbírka Official Electronic Collection of Laws (e-sbirka.cz)",
+        "url": "https://www.e-sbirka.cz"
+      },
+      "caselaw": {
+        "name": "Nejvyšší soud (nsoud.cz), Ústavní soud (nalus.usoud.cz) & NSS (nssoud.cz)",
+        "url": "https://www.nsoud.cz"
+      },
+      "courts": [
+        "Nejvyšší soud (Supreme Court)",
+        "Ústavní soud (Constitutional Court)",
+        "Nejvyšší správní soud (NSS)"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "86 Okresní soudy (District Courts, plus Obvodní soudy in Prague & Městský soud in Brno)",
+        "tier_2_appellate_regional": "8 Krajských soudů (Regional Courts) & 2 Vrchní soudy (High Courts in Prague and Olomouc)",
+        "tier_3_supreme_constitutional": "Nejvyšší soud (NS), Nejvyšší správní soud (NSS) & Ústavní soud ČR (NALUS)",
+        "tiered_database_name": "Databáze rozhodnutí okresních, krajských a vrchních soudů (rozhodnuti.justice.cz) + NS / NSS / NALUS",
+        "tiered_database_url": "https://rozhodnuti.justice.cz"
+      },
+      "domains": [
+        "www.e-sbirka.cz",
+        "www.nsoud.cz",
+        "rozhodnuti.justice.cz",
+        "www.nssoud.cz",
+        "nalus.usoud.cz"
+      ],
+      "repo_url": "https://github.com/jurisatlas/cz-legal-mcp"
+    },
+    {
+      "code": "sk",
+      "repo": "sk-legal-mcp",
+      "name": "Slovakia",
+      "name_tr": "Slovakya",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "ECLI:SK:NSSR:2024:1023200123.1 or 40/1964 Z. z.",
+      "legislation": {
+        "name": "Slov-Lex Legal and Information Portal (slov-lex.sk)",
+        "url": "https://www.slov-lex.sk"
+      },
+      "caselaw": {
+        "name": "Ministerstvo spravodlivosti SR - Rozhodnutia súdov (obcan.justice.sk) & Ústavný súd",
+        "url": "https://obcan.justice.sk/infosud/-/infosud/zoznam/rozhodnutie"
+      },
+      "courts": [
+        "Najvyšší súd SR",
+        "Ústavný súd SR",
+        "Najvyšší správny súd SR"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "Okresné súdy (District Courts), Mestské súdy (Bratislava & Košice) & Správne súdy (Bratislava, Banská Bystrica, Košice)",
+        "tier_2_appellate_regional": "8 Krajských súdov (Regional Courts: Bratislava, Trnava, Trenčín, Nitra, Žilina, Banská Bystrica, Prešov, Košice) & Špecializovaný trestný súd",
+        "tier_3_supreme_constitutional": "Najvyšší súd SR (NSSR), Najvyšší správny súd SR (NSS SR) & Ústavný súd SR",
+        "tiered_database_name": "Otvorené súdy / Ministerstvo spravodlivosti SR - Rozhodnutia všetkých súdov (obcan.justice.sk)",
+        "tiered_database_url": "https://obcan.justice.sk/infosud/-/infosud/zoznam/rozhodnutie"
+      },
+      "domains": [
+        "www.slov-lex.sk",
+        "obcan.justice.sk"
+      ],
+      "repo_url": "https://github.com/jurisatlas/sk-legal-mcp"
+    },
+    {
+      "code": "hu",
+      "repo": "hu-legal-mcp",
+      "name": "Hungary",
+      "name_tr": "Macaristan",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "ECLI:HU:KURI:2024:100 or 2013. évi V. törvény",
+      "legislation": {
+        "name": "Nemzeti Jogszabálytár (njt.hu)",
+        "url": "https://njt.hu"
+      },
+      "caselaw": {
+        "name": "Bírósági Határozatok Gyűjteménye (birosag.hu / eakta.birosag.hu) & Kúria",
+        "url": "https://eakta.birosag.hu/anonimizalt-hatarozatok"
+      },
+      "courts": [
+        "Kúria (Supreme Court of Hungary)",
+        "Alkotmánybíróság (Constitutional Court)",
+        "Ítélőtáblák"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "113 Járásbíróságok (District Courts across Hungary)",
+        "tier_2_appellate_regional": "20 Törvényszékek (Regional Courts) & 5 Ítélőtáblák (Regional Courts of Appeal: Budapest, Debrecen, Győr, Pécs, Szeged)",
+        "tier_3_supreme_constitutional": "Kúria (Supreme Court of Hungary) & Alkotmánybíróság (Constitutional Court)",
+        "tiered_database_name": "Bírósági Határozatok Gyűjteménye BHGY (eakta.birosag.hu — Járásbíróságok, Törvényszékek, Ítélőtáblák & Kúria)",
+        "tiered_database_url": "https://eakta.birosag.hu/anonimizalt-hatarozatok"
+      },
+      "domains": [
+        "njt.hu",
+        "eakta.birosag.hu"
+      ],
+      "repo_url": "https://github.com/jurisatlas/hu-legal-mcp"
+    },
+    {
+      "code": "si",
+      "repo": "si-legal-mcp",
+      "name": "Slovenia",
+      "name_tr": "Slovenya",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "ECLI:SI:VSRS:2024:II.IPS.10.2024 or PISRS",
+      "legislation": {
+        "name": "PISRS - Pravno-informacijski sistem Republike Slovenije (pisrs.si)",
+        "url": "https://pisrs.si"
+      },
+      "caselaw": {
+        "name": "Sodna praksa - Vrhovno sodišče RS (sodnapraksa.si) & Ustavno sodišče",
+        "url": "https://www.sodnapraksa.si"
+      },
+      "courts": [
+        "Vrhovno sodišče RS (Supreme Court)",
+        "Ustavno sodišče RS (Constitutional Court)",
+        "Višja sodišča"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "Okrajna sodišča (44 Local Courts), Okrožna sodišča (11 District Courts), Delovna sodišča & Upravno sodišče RS",
+        "tier_2_appellate_regional": "4 Višja sodišča (Ljubljana, Maribor, Celje, Koper) & Višje delovno in socialno sodišče",
+        "tier_3_supreme_constitutional": "Vrhovno sodišče Republike Slovenije (VSRS) & Ustavno sodišče Republike Slovenije (USRS)",
+        "tiered_database_name": "Sodna praksa RS (sodnapraksa.si — Višja sodišča, Upravno sodišče & Vrhovno sodišče)",
+        "tiered_database_url": "https://www.sodnapraksa.si"
+      },
+      "domains": [
+        "pisrs.si",
+        "www.sodnapraksa.si",
+        "www.us-rs.si"
+      ],
+      "repo_url": "https://github.com/jurisatlas/si-legal-mcp"
+    },
+    {
+      "code": "hr",
+      "repo": "hr-legal-mcp",
+      "name": "Croatia",
+      "name_tr": "Hırvatistan",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "ECLI:HR:VSRH:2024:100 or NN 35/05",
+      "legislation": {
+        "name": "Narodne novine ELI Official Gazette Portal (narodne-novine.nn.hr)",
+        "url": "https://narodne-novine.nn.hr"
+      },
+      "caselaw": {
+        "name": "SupraNova - Vrhovni sud Republike Hrvatske (sudskapraksa.csp.vsrh.hr) & Ustavni sud",
+        "url": "https://sudskapraksa.csp.vsrh.hr"
+      },
+      "courts": [
+        "Vrhovni sud RH (Supreme Court)",
+        "Ustavni sud RH (Constitutional Court)",
+        "Visoki trgovački / upravni sud"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "Općinski sudovi (Municipal Courts), Trgovački sudovi (Commercial Courts) & Upravni sudovi (Zagreb, Split, Rijeka, Osijek)",
+        "tier_2_appellate_regional": "15 Županijskih sudova (County Courts: Zagreb, Split, Rijeka, Osijek, Varaždin, Velika Gorica, Zadar, Pula, Karlovac, Sisak, Slavonski Brod, Bjelovar, Dubrovnik, Šibenik, Vukovar), Visoki trgovački sud, Visoki upravni sud & Visoki kazneni sud RH",
+        "tier_3_supreme_constitutional": "Vrhovni sud Republike Hrvatske (VSRH) & Ustavni sud Republike Hrvatske (USRH)",
+        "tiered_database_name": "SupraNova Centralna Baza Sudske Prakse (odluke.sudovi.hr — Općinski, Županijski, Visoki & Vrhovni sud)",
+        "tiered_database_url": "https://odluke.sudovi.hr"
+      },
+      "domains": [
+        "narodne-novine.nn.hr",
+        "sudskapraksa.csp.vsrh.hr",
+        "odluke.sudovi.hr",
+        "www.usud.hr"
+      ],
+      "repo_url": "https://github.com/jurisatlas/hr-legal-mcp"
+    },
+    {
+      "code": "ro",
+      "repo": "ro-legal-mcp",
+      "name": "Romania",
+      "name_tr": "Romanya",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "ECLI:RO:ICCJ:2024:001 or Legea nr. 287/2009",
+      "legislation": {
+        "name": "Portalul Legislativ (legislatie.just.ro)",
+        "url": "https://legislatie.just.ro"
+      },
+      "caselaw": {
+        "name": "Înalta Curte de Casație și Justiție (scj.ro), CCR (ccr.ro) & ReJust (rejust.ro)",
+        "url": "https://www.scj.ro"
+      },
+      "courts": [
+        "ÎCCJ (High Court of Cassation and Justice)",
+        "Curtea Constituțională (CCR)",
+        "Curțile de Apel"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "176 Judecătorii (Local District Courts) & 42 Tribunale (County Courts in first instance)",
+        "tier_2_appellate_regional": "15 Curți de Apel (București, Cluj, Iași, Timișoara, Constanța, Brașov, Craiova, Galați, Ploiești, Pitești, Suceava, Bacău, Oradea, Alba Iulia, Târgu Mureș) & Curtea Militară de Apel",
+        "tier_3_supreme_constitutional": "Înalta Curte de Casație și Justiție (ÎCCJ — scj.ro) & Curtea Constituțională a României (CCR)",
+        "tiered_database_name": "ReJustCSM (rejust.ro — Over 35 Million Judgments from all Judecătorii, Tribunale & Curți de Apel) + ÎCCJ",
+        "tiered_database_url": "https://www.rejust.ro"
+      },
+      "domains": [
+        "legislatie.just.ro",
+        "www.scj.ro",
+        "www.rejust.ro"
+      ],
+      "repo_url": "https://github.com/jurisatlas/ro-legal-mcp"
+    },
+    {
+      "code": "bg",
+      "repo": "bg-legal-mcp",
+      "name": "Bulgaria",
+      "name_tr": "Bulgaristan",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "ECLI:BG:SC001:2024:001 or ДВ бр. 10",
+      "legislation": {
+        "name": "State Gazette of Bulgaria (dv.parliament.bg) & Lex.bg",
+        "url": "https://dv.parliament.bg"
+      },
+      "caselaw": {
+        "name": "Central Web Interface for Court Cases (dela.bg), VKS (vks.bg) & VAS (sac.government.bg)",
+        "url": "https://legalacts.justice.bg"
+      },
+      "courts": [
+        "ВКС (Supreme Court of Cassation)",
+        "ВАС (Supreme Administrative Court)",
+        "Конституционен съд"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "113 Районни съдилища (District Courts), 28 Окръжни съдилища (Regional Courts in 1st instance) & 28 Административни съдилища",
+        "tier_2_appellate_regional": "5 Апелативни съдилища (Sofia, Plovdiv, Varna, Burgas, Veliko Tarnovo)",
+        "tier_3_supreme_constitutional": "Върховен касационен съд (ВКС), Върховен административен съд (ВАС) & Конституционен съд",
+        "tiered_database_name": "Централен уеб интерфейс за публикуване на съдебните актове (legalacts.justice.bg — All District, Regional, Appellate & Supreme Courts)",
+        "tiered_database_url": "https://legalacts.justice.bg"
+      },
+      "domains": [
+        "dv.parliament.bg",
+        "legalacts.justice.bg",
+        "www.vks.bg"
+      ],
+      "repo_url": "https://github.com/jurisatlas/bg-legal-mcp"
+    },
+    {
+      "code": "gr",
+      "repo": "gr-legal-mcp",
+      "name": "Greece",
+      "name_tr": "Yunanistan",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "ECLI:EL:AREIOSPAGOS:2024:100 or ΦΕΚ A 10/2024",
+      "legislation": {
+        "name": "National Printing House (et.gr) & Kodiko / Gov.gr Legislation",
+        "url": "https://www.et.gr"
+      },
+      "caselaw": {
+        "name": "Areios Pagos Supreme Civil & Criminal Court (areiospagos.gr) & Council of State (adjustice.gr)",
+        "url": "https://www.areiospagos.gr"
+      },
+      "courts": [
+        "Άρειος Πάγος (Areios Pagos)",
+        "Συμβούλιο της Επικρατείας (Council of State)",
+        "Ελεγκτικό Συνέδριο"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "Ειρηνοδικεία, Πρωτοδικεία (Courts of First Instance) & Διοικητικά Πρωτοδικεία",
+        "tier_2_appellate_regional": "19 Εφετεία (Courts of Appeal: Athens, Thessaloniki, Piraeus, Patras, Larissa, Crete, Aegean, etc.) & Διοικητικά Εφετεία",
+        "tier_3_supreme_constitutional": "Άρειος Πάγος (Supreme Civil & Criminal Court), Συμβούλιο της Επικρατείας (Council of State) & Ελεγκτικό Συνέδριο",
+        "tiered_database_name": "OSDDY-PP / Adjustice.gr & AreiosPagos.gr National Judicial Portals",
+        "tiered_database_url": "https://www.areiospagos.gr"
+      },
+      "domains": [
+        "www.et.gr",
+        "www.areiospagos.gr",
+        "www.adjustice.gr",
+        "www.solon.gov.gr"
+      ],
+      "repo_url": "https://github.com/jurisatlas/gr-legal-mcp"
+    },
+    {
+      "code": "cy",
+      "repo": "cy-legal-mcp",
+      "name": "Cyprus",
+      "name_tr": "Kıbrıs",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "ECLI:CY:AD:2024:10 or Cap. 149",
+      "legislation": {
+        "name": "CyLaw - Cyprus Bar Association Official Legal Portal (cylaw.org)",
+        "url": "https://www.cylaw.org"
+      },
+      "caselaw": {
+        "name": "CyLaw Judgments Database (Supreme Constitutional Court & Supreme Court of Cyprus)",
+        "url": "https://www.cylaw.org"
+      },
+      "courts": [
+        "Ανώτατο Συνταγματικό Δικαστήριο",
+        "Ανώτατο Δικαστήριο Κύπρου",
+        "Εφετείο (Court of Appeal)"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "Επαρχιακά Δικαστήρια (6 District Courts: Nicosia, Limassol, Larnaca, Paphos, Famagusta, Kyrenia), Διοικητικό Δικαστήριο, Εμπορικό Δικαστήριο & Δικαστήριο Εργατικών Διαφορών",
+        "tier_2_appellate_regional": "Εφετείο Κύπρου (Court of Appeal of Cyprus — Civil, Criminal & Administrative Appeals)",
+        "tier_3_supreme_constitutional": "Ανώτατο Συνταγματικό Δικαστήριο (Supreme Constitutional Court) & Ανώτατο Δικαστήριο Κύπρου (Supreme Court of Cyprus)",
+        "tiered_database_name": "CyLaw Open Legal Database (cylaw.org — District Courts, Administrative Court, Court of Appeal & Supreme Courts)",
+        "tiered_database_url": "https://www.cylaw.org"
+      },
+      "domains": [
+        "www.cylaw.org"
+      ],
+      "repo_url": "https://github.com/jurisatlas/cy-legal-mcp"
+    },
+    {
+      "code": "mt",
+      "repo": "mt-legal-mcp",
+      "name": "Malta",
+      "name_tr": "Malta",
+      "region": "eu_member",
+      "group": "EU Member State",
+      "citation_example": "ECLI:MT:CA:2024:100 or Cap. 16",
+      "legislation": {
+        "name": "Legislation Malta Official Portal (legislation.mt)",
+        "url": "https://legislation.mt"
+      },
+      "caselaw": {
+        "name": "eCourts Malta Judgments Online (ecourts.gov.mt/onlineservices/Judgements)",
+        "url": "https://ecourts.gov.mt/onlineservices/Judgements"
+      },
+      "courts": [
+        "Constitutional Court of Malta",
+        "Court of Appeal (Qorti tal-Appell)",
+        "Civil Court / Commercial Section"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "Court of Magistrates (Malta & Gozo), Civil Court (First Hall, Commercial Section, Family Section) & Administrative Review Tribunal",
+        "tier_2_appellate_regional": "Court of Appeal (Qorti tal-Appell — Superior & Inferior Jurisdiction) & Court of Criminal Appeal",
+        "tier_3_supreme_constitutional": "Constitutional Court of Malta (Qorti Kostituzzjonali)",
+        "tiered_database_name": "eCourts Malta Judgments Online (ecourts.gov.mt — Magistrates, Civil, Commercial, Appellate & Constitutional Courts)",
+        "tiered_database_url": "https://ecourts.gov.mt/onlineservices/Judgements"
+      },
+      "domains": [
+        "legislation.mt",
+        "ecourts.gov.mt"
+      ],
+      "repo_url": "https://github.com/jurisatlas/mt-legal-mcp"
+    },
+    {
+      "code": "tr",
+      "repo": "tr-legal-mcp",
+      "name": "Türkiye",
+      "name_tr": "Türkiye",
+      "aliases": [
+        "tr",
+        "tur",
+        "turkey",
+        "türkiye",
+        "turkiye",
+        "türk",
+        "turk",
+        "yargi",
+        "yargı",
+        "uyap",
+        "bedesten"
+      ],
+      "region": "turkiye",
+      "group": "Türkiye · 24 Modules (58 Tools)",
+      "citation_example": "Yargıtay HGK, E. 2023/123, K. 2024/456; 6098 sayılı TBK m. 344; AYM B. No: 2020/12345",
+      "legislation": {
+        "name": "UYAP Mevzuat Bilgi Sistemi (mevzuat.gov.tr / bedesten.adalet.gov.tr/mevzuat) & Resmî Gazete (resmigazete.gov.tr)",
+        "url": "https://www.mevzuat.gov.tr"
+      },
+      "caselaw": {
+        "name": "UYAP Bedesten Birleşik İçtihat, Yargıtay, Danıştay, Anayasa Mahkemesi, UYAP Emsal, Sayıştay, Uyuşmazlık, AİHM & 13 Düzenleyici Kurul (KİK, Rekabet, KVKK, BDDK, BTK, EPDK, GİB, HSK, KDK, Reklam, Sigorta Tahkim, SPK, TBB)",
+        "url": "https://karararama.yargitay.gov.tr"
+      },
+      "courts": [
+        "Anayasa Mahkemesi (AYM — Norm Denetimi & Bireysel Başvuru)",
+        "Yargıtay (Hukuk/Ceza Daireleri & HGK/CGK)",
+        "Danıştay (Daireler & İDDK/VDDK)",
+        "Uyuşmazlık Mahkemesi & Sayıştay & AİHM (HUDOC)",
+        "Bölge Adliye (BAM) & Bölge İdare (BİM) Mahkemeleri",
+        "İlk Derece Mahkemeleri (UYAP Emsal & Bedesten)",
+        "13 Düzenleyici Kurul (KİK, Rekabet, KVKK, BDDK, BTK, EPDK, GİB, HSK, KDK, Reklam, Sigorta Tahkim, SPK, TBB)"
+      ],
+      "court_hierarchy": {
+        "tier_1_first_instance": "Asliye Hukuk, Sulh Hukuk, Asliye Ticaret, İş, Aile, Tüketici, İcra, Asliye Ceza, Ağır Ceza, İdare ve Vergi Mahkemeleri (UYAP Emsal & Bedesten)",
+        "tier_2_appellate_regional": "Bölge Adliye Mahkemeleri (BAM — Hukuk & Ceza Daireleri) ve Bölge İdare Mahkemeleri (BİM)",
+        "tier_3_supreme_constitutional": "Anayasa Mahkemesi (AYM — Norm Denetimi & Bireysel Başvuru), Yargıtay (Hukuk/Ceza Daireleri & HGK/CGK), Danıştay (Daireler & İDDK/VDDK), Uyuşmazlık Mahkemesi, Sayıştay & AİHM (HUDOC)",
+        "tiered_database_name": "UYAP Bedesten Birleşik İçtihat & Emsal Karar Sistemi (24 Modül · 58 Araç)",
+        "tiered_database_url": "https://emsal.uyap.gov.tr"
+      },
+      "domains": [
+        "mevzuat.gov.tr",
+        "resmigazete.gov.tr",
+        "bedesten.adalet.gov.tr",
+        "karararama.yargitay.gov.tr",
+        "karararama.danistay.gov.tr",
+        "emsal.uyap.gov.tr",
+        "kararlarbilgibankasi.anayasa.gov.tr",
+        "kararlar.uyusmazlik.gov.tr",
+        "www.sayistay.gov.tr",
+        "hudoc.echr.coe.int",
+        "www.kvkk.gov.tr",
+        "www.rekabet.gov.tr",
+        "www.ihale.gov.tr",
+        "www.bddk.org.tr",
+        "www.btk.gov.tr",
+        "www.epdk.gov.tr",
+        "www.gib.gov.tr",
+        "www.hsk.gov.tr",
+        "www.ombudsman.gov.tr",
+        "www.spk.gov.tr",
+        "www.barobirlik.org.tr"
+      ],
+      "companion_package": {
+        "name": "tr-legal-mcp",
+        "archive_url": "https://github.com/jurisatlas/tr-legal-mcp/archive/refs/heads/main.zip",
+        "mcpb_url": "https://github.com/jurisatlas/tr-legal-mcp/releases/latest/download/tr-legal-mcp.mcpb",
+        "module_count": 24,
+        "tool_count": 58,
+        "modules": [
+          "Yargıtay",
+          "Danıştay",
+          "Anayasa Mahkemesi",
+          "UYAP Emsal",
+          "UYAP Bedesten",
+          "Uyuşmazlık Mahkemesi",
+          "Sayıştay",
+          "AİHM HUDOC",
+          "UYAP Mevzuat",
+          "Resmî Gazete",
+          "KİK / EKAP",
+          "Rekabet Kurumu",
+          "KVKK",
+          "BDDK",
+          "BTK",
+          "EPDK",
+          "GİB Özelge",
+          "HSK",
+          "KDK / Ombudsman",
+          "Reklam Kurulu",
+          "Sigorta Tahkim",
+          "SPK",
+          "TBB Disiplin",
+          "Semantic Search"
+        ]
+      },
+      "repo_url": "https://github.com/jurisatlas/tr-legal-mcp"
+    }
+  ]
+}

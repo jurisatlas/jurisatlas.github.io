@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JurisAtlas — Official Laws &amp; Court Decisions Inside Your AI Assistant</title>
+  <meta name="description" content="Connect Claude, Cursor, VS Code, or your desktop AI assistant directly to official government statute portals and court databases across 43 legal jurisdictions worldwide. 100% free, open source, read-only, zero coding required." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2311223A'/%3E%3Cpath d='M32 13v38M18 22h28M16 44h32' stroke='%23C8A252' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M21 22l-5 13h10l-5-13zm22 0l-5 13h10l-5-13z' fill='none' stroke='%23F8F6F1' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='15' r='3' fill='%23C8A252'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip_to_content">Skip to main content</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="JurisAtlas Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <rect width="32" height="32" rx="8" fill="currentColor" class="mark-bg"/>
+            <path d="M16 7v18M9.5 11.5h13M10 23.5h12" stroke="#C8A252" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M11 11.5L8.2 18h5.6L11 11.5zm10 0L18.2 18h5.6L21 11.5z" stroke="#F8F6F1" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">JurisAtlas</span>
+          <span class="brand-tag">v2.0</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#demo" data-i18n="nav_demo">Live Preview</a></li>
+          <li><a href="#setup" data-i18n="nav_setup">Country Setup</a></li>
+          <li><a href="#prompts" data-i18n="nav_prompts">Starter Prompts</a></li>
+          <li><a href="#security" data-i18n="nav_security">IT &amp; Security</a></li>
+          <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="Language selection">
+          <button type="button" id="lang-en" class="lang-btn active" aria-pressed="true">EN</button>
+          <button type="button" id="lang-tr" class="lang-btn" aria-pressed="false">TR</button>
+        </div>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span id="hero-count-badge" data-i18n="hero_eyebrow">43 Official Legal Jurisdictions · Open Source · Read-Only</span>
+          </div>
+          <h1 class="hero-title" data-i18n="hero_title">Official Laws &amp; Court Decisions Inside Your AI Assistant</h1>
+          <p class="hero-subtitle" data-i18n="hero_subtitle">
+            Connect Claude, Cursor, VS Code, or your desktop AI directly to official government statute portals and court databases across 43 jurisdictions — spanning North America, the European Union, Europe, and Oceania. Verify citations, search three-tier court hierarchies, and inspect authoritative legislation in plain language — with zero coding, zero API keys, and zero access to your private client files.
+          </p>
+          <div class="hero-actions">
+            <a href="#setup" class="btn btn-primary btn-lg" data-i18n="hero_cta_primary">
+              Choose Your Country &amp; Setup — 2 Min
+            </a>
+            <a href="#security" class="btn btn-secondary btn-lg" data-i18n="hero_cta_secondary">
+              For Law Firm IT &amp; Developers
+            </a>
+          </div>
+          <p class="hero-footnote" data-i18n="hero_footnote">
+            Unified v2.0 architecture: install one lightweight connector for any combination of countries — no clutter, no technical setup.
+          </p>
+        </div>
+
+        <aside class="hero-card" aria-label="At a glance summary">
+          <div class="hero-card-header">
+            <span class="hero-card-kicker" data-i18n="hero_card_kicker">Designed for Legal Practice</span>
+            <span class="verified-pill">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
+              <span data-i18n="hero_card_badge">Official Sources Only</span>
+            </span>
+          </div>
+
+          <ol class="hero-steps">
+            <li>
+              <span class="step-num">1</span>
+              <div>
+                <strong data-i18n="hero_step1_title">Pick your jurisdictions</strong>
+                <p data-i18n="hero_step1_desc">Select one country, a regional bundle like Common Law or EU, or all 43 jurisdictions.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div>
+                <strong data-i18n="hero_step2_title">Choose your AI assistant</strong>
+                <p data-i18n="hero_step2_desc">Works with Claude Desktop, Cursor, VS Code, Windsurf, Antigravity, LM Studio &amp; more.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div>
+                <strong data-i18n="hero_step3_title">Connect in one click</strong>
+                <p data-i18n="hero_step3_desc">Drop the official extension or click an install link — restart your AI app and ask away.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="hero-trust-compare">
+            <div class="compare-label" data-i18n="hero_compare_label">Transparent Citation Verification</div>
+            <div class="compare-badges">
+              <span class="status-chip status-verified">VERIFIED_OFFICIAL_RECORD</span>
+              <span class="compare-vs">vs</span>
+              <span class="status-chip status-unconfirmed">UNCONFIRMED_WEB_MATCH</span>
+            </div>
+            <p class="compare-caption" data-i18n="hero_compare_caption">
+              Every citation clearly distinguishes confirmed official court &amp; statute records from secondary web fallbacks.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <section class="trust-strip" aria-label="Key safety and trust guarantees">
+      <div class="container">
+        <ul class="trust-list">
+          <li class="trust-item">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            <span data-i18n="trust_mit">100% Free &amp; Open Source (MIT)</span>
+          </li>
+          <li class="trust-item">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span data-i18n="trust_readonly">Read-Only Official Sources</span>
+          </li>
+          <li class="trust-item">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6"/><path d="M15.5 7.5l3 3L22 7l-3-3"/></svg>
+            <span data-i18n="trust_nokeys">Zero API Keys</span>
+          </li>
+          <li class="trust-item">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-i18n="trust_nofiles">Never Touches Personal Files</span>
+          </li>
+          <li class="trust-item">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+            <span data-i18n="trust_uninstall">1-Click Uninstall</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Interactive Demo Preview -->
+    <section class="section section-alt" id="demo">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="demo_kicker">See It Before You Install</span>
+          <h2 class="section-title" data-i18n="demo_title">How Your AI Assistant Verifies Official Legal Sources</h2>
+          <p class="section-lead" data-i18n="demo_lead">
+            Click a real legal question below to preview the structured official verification JurisAtlas returns directly inside your AI chat.
+          </p>
+        </div>
+
+        <div class="demo-tabs" id="demo-tabs" role="tablist" aria-label="Sample legal research scenarios">
+          <!-- Populated by app.js -->
+        </div>
+
+        <div class="demo-stage">
+          <div class="demo-chat-card">
+            <div class="demo-window-bar">
+              <div class="demo-window-title">
+                <span class="window-dot"></span>
+                <span data-i18n="demo_window_label">AI Assistant Conversation Preview · JurisAtlas Connected</span>
+              </div>
+              <span class="demo-readonly-tag" data-i18n="demo_readonly_tag">Read-Only Official Lookup</span>
+            </div>
+
+            <div class="demo-messages">
+              <!-- User message -->
+              <div class="chat-row chat-user">
+                <div class="chat-avatar user-avatar" aria-hidden="true" data-i18n="demo_avatar_you">You</div>
+                <div class="chat-bubble user-bubble">
+                  <p id="demo-question-text"></p>
+                </div>
+              </div>
+
+              <!-- Assistant message -->
+              <div class="chat-row chat-assistant">
+                <div class="chat-avatar ai-avatar" aria-hidden="true">AI</div>
+                <div class="chat-bubble ai-bubble">
+                  <div class="tool-call-bar">
+                    <span class="tool-call-label" data-i18n="demo_tool_used">Official Tool Query</span>
+                    <code id="demo-tool-call" class="tool-call-code"></code>
+                  </div>
+
+                  <div class="verification-card">
+                    <div class="verification-header">
+                      <span id="demo-status-badge" class="status-chip status-verified">VERIFIED_OFFICIAL_RECORD</span>
+                      <span id="demo-source-tier" class="meta-chip"></span>
+                      <span id="demo-court-tier" class="meta-chip"></span>
+                    </div>
+                    <div id="demo-answer-body" class="verification-body"></div>
+                    <div class="verification-links-wrap">
+                      <span class="links-label" data-i18n="demo_official_links_label">Official Record Links</span>
+                      <div id="demo-official-links" class="verification-links"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Honest Verification Semantics Side Panel -->
+          <aside class="demo-contrast-card" id="demo-contrast-box" aria-label="Verification status explanation">
+            <!-- Populated by app.js -->
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Country Picker & Setup Builder -->
+    <section class="section" id="setup">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="setup_kicker">Guided Setup · 2 Minutes</span>
+          <h2 class="section-title" data-i18n="setup_title">Build Your Personal Legal Setup</h2>
+          <p class="section-lead" data-i18n="setup_lead">
+            Choose the jurisdictions you practice or research in, pick your AI assistant, and get tailored non-technical instructions immediately.
+          </p>
+        </div>
+
+        <!-- Step 1: Country Picker -->
+        <div class="builder-block">
+          <div class="builder-step-header">
+            <div class="builder-step-title-wrap">
+              <span class="step-badge" data-i18n="step1_badge">Step 1</span>
+              <div>
+                <h3 class="builder-step-title" data-i18n="step1_title">Choose Your Jurisdictions</h3>
+                <p class="builder-step-sub" data-i18n="step1_sub">Click any country card to include or remove it, or start with a 1-click regional preset.</p>
+              </div>
+            </div>
+            <div class="selection-bar">
+              <span id="selected-summary-text" class="selection-summary">3 selected</span>
+              <button type="button" id="btn-select-all" class="btn btn-subtle btn-sm" data-i18n="btn_select_all">Select All</button>
+              <button type="button" id="btn-clear-selection" class="btn btn-subtle btn-sm" data-i18n="btn_clear">Clear</button>
+            </div>
+          </div>
+
+          <div class="picker-toolbar">
+            <div class="search-field">
+              <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input type="search" id="country-search" placeholder="Search by country, code (UK, CH, DE), court, or portal..." autocomplete="off" />
+              <button type="button" id="search-clear-btn" class="search-clear-btn hidden" aria-label="Clear search">&times;</button>
+            </div>
+
+            <div class="presets-row">
+              <span class="toolbar-label" data-i18n="presets_label">1-Click Presets:</span>
+              <div id="preset-buttons" class="chip-group"></div>
+            </div>
+
+            <div class="regions-row">
+              <span class="toolbar-label" data-i18n="regions_label">Filter by Region:</span>
+              <div id="region-filters" class="chip-group"></div>
+              <span id="results-count-label" class="results-count"></span>
+            </div>
+          </div>
+
+          <div id="country-grid" class="country-grid" role="list" aria-label="Available jurisdictions">
+            <!-- Populated dynamically from data/jurisdictions.json -->
+          </div>
+
+          <div id="empty-search-state" class="empty-state hidden">
+            <p data-i18n="empty_search_msg">No jurisdictions match your search filter.</p>
+            <button type="button" id="btn-reset-filters" class="btn btn-secondary btn-sm" data-i18n="btn_reset_filters">Reset Filters</button>
+          </div>
+        </div>
+
+        <!-- Step 2: AI Application Picker -->
+        <div class="builder-block">
+          <div class="builder-step-header">
+            <div class="builder-step-title-wrap">
+              <span class="step-badge" data-i18n="step2_badge">Step 2</span>
+              <div>
+                <h3 class="builder-step-title" data-i18n="step2_title">Pick Your AI Application</h3>
+                <p class="builder-step-sub" data-i18n="step2_sub">Select the app where you ask legal questions. We will tailor the simplest possible connection method.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="app-picker" class="app-picker-grid" role="radiogroup" aria-label="AI Applications">
+            <!-- Populated by app.js -->
+          </div>
+          <p class="builder-step-sub" style="margin-top:0.85rem" data-i18n="step2_github_note">
+            All JurisAtlas tools install directly from GitHub and run 100% locally on your computer with zero external servers. Browser-only apps (ChatGPT Web / Claude Web) cannot launch local desktop tools, so choose any desktop app above.
+          </p>
+        </div>
+
+        <!-- Step 3: Dynamic Tailored Setup Output -->
+        <div class="builder-block setup-result-block">
+          <div class="builder-step-header">
+            <div class="builder-step-title-wrap">
+              <span class="step-badge step-badge-accent" data-i18n="step3_badge">Step 3</span>
+              <div>
+                <h3 class="builder-step-title" data-i18n="step3_title">Your Tailored Setup Instructions</h3>
+                <p class="builder-step-sub" data-i18n="step3_sub">Plain-language steps with no coding required. Everything updates automatically as you change your choices above.</p>
+              </div>
+            </div>
+
+            <div class="os-switch" role="group" aria-label="Operating system">
+              <button type="button" id="os-windows-btn" class="os-btn active" aria-pressed="true">Windows</button>
+              <button type="button" id="os-macos-btn" class="os-btn" aria-pressed="false">macOS</button>
+            </div>
+          </div>
+
+          <div id="setup-selected-chips" class="setup-selected-bar"></div>
+
+          <div id="setup-dynamic-body" class="setup-dynamic-body">
+            <!-- Populated dynamically by app.js -->
+          </div>
+
+          <!-- Expandable SmartScreen / macOS Security Popup Guide -->
+          <details class="reassurance-drawer" id="security-popup-details">
+            <summary>
+              <span class="drawer-summary-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4m0 4h.01"/></svg>
+              </span>
+              <span data-i18n="popup_guide_summary">Windows SmartScreen / macOS Security Popup Guide (Normal &amp; Safe)</span>
+            </summary>
+            <div class="drawer-content popup-guide-grid">
+              <div class="popup-col">
+                <h4 data-i18n="popup_win_title">On Windows ("Windows protected your PC")</h4>
+                <p data-i18n="popup_win_why">Free open-source installers do not purchase costly corporate code-signing certificates, so Windows displays a standard caution banner on first launch.</p>
+                <ol>
+                  <li data-i18n="popup_win_s1">Download <code>Click_Here_To_Install_Windows.bat</code> directly — no ZIP extraction is needed (it fetches all required files from GitHub automatically).</li>
+                  <li data-i18n="popup_win_s2">Double-click <code>Click_Here_To_Install_Windows.bat</code>.</li>
+                  <li data-i18n="popup_win_s3">If the blue SmartScreen prompt appears, click <strong>More info</strong>, then click <strong>Run anyway</strong>.</li>
+                </ol>
+              </div>
+              <div class="popup-col">
+                <h4 data-i18n="popup_mac_title">On macOS ("Developer cannot be verified")</h4>
+                <p data-i18n="popup_mac_why">macOS Gatekeeper flags unsigned community scripts downloaded from GitHub. You can open it safely in two clicks.</p>
+                <ol>
+                  <li data-i18n="popup_mac_s1">Download <code>Click_Here_To_Install_Mac.command</code> directly — no ZIP extraction is needed (it fetches all required files from GitHub automatically).</li>
+                  <li data-i18n="popup_mac_s2">Hold <strong>Control</strong> and click <code>Click_Here_To_Install_Mac.command</code>, then choose <strong>Open</strong>.</li>
+                  <li data-i18n="popup_mac_s3">Confirm <strong>Open</strong> (or approve under <em>System Settings &rarr; Privacy &amp; Security &rarr; Open Anyway</em>).</li>
+                </ol>
+              </div>
+            </div>
+          </details>
+
+          <!-- Beginner-Friendly How MCP Works & Direct MCP Links Guide -->
+          <details class="reassurance-drawer" id="mcp-links-guide-details">
+            <summary>
+              <span class="drawer-summary-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </span>
+              <span data-i18n="mcp_guide_summary">How MCP Works &amp; Direct MCP Links (Plain-Language Guide)</span>
+            </summary>
+            <div class="drawer-content">
+              <p class="dev-intro" data-i18n="mcp_guide_intro">
+                MCP (Model Context Protocol) is an open standard that lets your AI assistant look up official statutes and court registries safely in read-only mode. Choose whichever connection style fits you best:
+              </p>
+              <div class="popup-guide-grid">
+                <div class="popup-col">
+                  <h4 data-i18n="mcp_card1_title">1. Claude Desktop (.mcpb Extension)</h4>
+                  <p data-i18n="mcp_card1_desc">Download the single jurisatlas-mcp.mcpb bundle and double-click or drag it into Claude Desktop → Settings → Extensions. Zero terminal windows and zero manual config edits.</p>
+                </div>
+                <div class="popup-col">
+                  <h4 data-i18n="mcp_card2_title">2. Cursor &amp; VS Code (1-Click Deep Links)</h4>
+                  <p data-i18n="mcp_card2_desc">Select Cursor or VS Code above and click the 1-Click Install button. Your browser hands the pre-built GitHub MCP link straight to your app for instant confirmation.</p>
+                </div>
+                <div class="popup-col">
+                  <h4 data-i18n="mcp_card3_title">3. Local mcpServers JSON (Any Desktop AI)</h4>
+                  <p data-i18n="mcp_card3_desc">Run our 1-file Visual Setup Wizard (no ZIP extraction needed) or open the Developer drawer below to copy-paste the local mcpServers JSON snippet. Everything runs locally via uvx straight from GitHub.</p>
+                </div>
+                <div class="popup-col">
+                  <h4 data-i18n="mcp_card4_title">4. Optional Live https://.../mcp URL (Cloud / Web)</h4>
+                  <p data-i18n="mcp_card4_desc">Need a pasteable https://.../mcp URL for ChatGPT Web, Claude Web Connectors, or a shared firm team? Deploy jurisatlas-mcp in one click via FastMCP Cloud or Render using the included render.yaml / Dockerfile in the jurisatlas-mcp repository.</p>
+                  <p style="margin-top:8px"><a href="https://github.com/jurisatlas/jurisatlas-mcp#readme" target="_blank" rel="noopener noreferrer" data-i18n="mcp_card4_link">Read the FastMCP Cloud &amp; Render Deploy Guide &nearr;</a></p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Collapsible Developer / Manual JSON Drawer (Hidden by Default) -->
+          <details class="dev-drawer" id="dev-drawer">
+            <summary>
+              <span class="drawer-summary-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </span>
+              <span data-i18n="dev_drawer_summary">Show Developer / Manual JSON Configuration</span>
+            </summary>
+            <div class="drawer-content dev-content">
+              <p class="dev-intro" data-i18n="dev_drawer_intro">
+                Optional for engineers, IT administrators, or manual setup. Non-technical users can ignore this section completely.
+              </p>
+
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span id="dev-config-path" class="code-path-label">Configuration Snippet</span>
+                  <button type="button" id="btn-copy-dev-config" class="btn btn-subtle btn-xs" data-i18n="btn_copy_config">Copy Configuration</button>
+                </div>
+                <pre class="code-block"><code id="dev-config-code"></code></pre>
+              </div>
+
+              <div class="code-card">
+                <div class="code-card-head">
+                  <span class="code-path-label" data-i18n="dev_cli_label">Equivalent Interactive CLI / uvx Command</span>
+                  <button type="button" id="btn-copy-dev-cli" class="btn btn-subtle btn-xs" data-i18n="btn_copy_command">Copy Command</button>
+                </div>
+                <pre class="code-block"><code id="dev-cli-code"></code></pre>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ready-to-Try Legal Prompts -->
+    <section class="section section-alt" id="prompts">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="prompts_kicker">Your First 60 Seconds</span>
+          <h2 class="section-title" data-i18n="prompts_title">Ready-to-Try Legal Prompts</h2>
+          <p class="section-lead" data-i18n="prompts_lead">
+            Once connected, copy and paste any of these prompts straight into your AI assistant to verify how JurisAtlas works on real legal tasks.
+          </p>
+        </div>
+
+        <div id="prompts-grid" class="prompts-grid">
+          <!-- Populated dynamically by app.js in EN / TR -->
+        </div>
+      </div>
+    </section>
+
+    <!-- For Law Firm IT & Security Teams -->
+    <section class="section" id="security">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="sec_kicker">Transparency &amp; Governance</span>
+          <h2 class="section-title" data-i18n="sec_title">For Law Firm IT &amp; Security Teams</h2>
+          <p class="section-lead" data-i18n="sec_lead">
+            Every line of JurisAtlas is open source under the MIT License, runs locally on the lawyer's workstation, and communicates strictly with public official government and court portals.
+          </p>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="security-table-wrap">
+          <table class="security-table">
+            <thead>
+              <tr>
+                <th scope="col" class="col-touches">
+                  <span class="th-badge th-badge-ok">&#10003;</span>
+                  <span data-i18n="sec_th_touches">What JurisAtlas Touches</span>
+                </th>
+                <th scope="col" class="col-never">
+                  <span class="th-badge th-badge-shield">&#10005;</span>
+                  <span data-i18n="sec_th_never">What JurisAtlas NEVER Touches</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="sec_row1_yes">Queries public government legislation portals &amp; open court case-law APIs over standard HTTPS (read-only).</td>
+                <td data-i18n="sec_row1_no">Never reads your local Word/PDF client files, emails, desktop folders, or document management systems (iManage / NetDocuments).</td>
+              </tr>
+              <tr>
+                <td data-i18n="sec_row2_yes">Adds one clearly named <code>jurisatlas</code> entry to your chosen AI app's MCP configuration file, creating a timestamped <code>.bak</code> backup first.</td>
+                <td data-i18n="sec_row2_no">Never sends client briefs, queries, or telemetry to any JurisAtlas backend — JurisAtlas operates zero intermediary cloud servers.</td>
+              </tr>
+              <tr>
+                <td data-i18n="sec_row3_yes">Uses standard user-space package cache (<code>%LOCALAPPDATA%\JurisAtlas</code> on Windows or <code>~/.cache/uv</code> on macOS) with zero admin rights.</td>
+                <td data-i18n="sec_row3_no">Never requests administrator/root privileges, Windows Registry modifications, kernel drivers, or commercial API keys.</td>
+              </tr>
+              <tr>
+                <td data-i18n="sec_row4_yes">Removes only its own configuration entry cleanly during 1-click uninstall while preserving every other extension.</td>
+                <td data-i18n="sec_row4_no">Never modifies, deletes, or inspects your other AI plugins, chat histories, browser cookies, or system settings.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Data Flow Overview -->
+        <div class="dataflow-card">
+          <h3 class="dataflow-title" data-i18n="sec_flow_title">Direct Read-Only Data Flow</h3>
+          <div class="dataflow-diagram" role="img" aria-label="Local AI App to Local JurisAtlas MCP Process to Official Public Government and Court Portals">
+            <div class="flow-node">
+              <span class="flow-badge" data-i18n="sec_flow_local">On Your Computer</span>
+              <strong data-i18n="sec_flow_node1_title">Your AI Assistant</strong>
+              <span data-i18n="sec_flow_node1_sub">Claude Desktop, Cursor, VS Code, etc.</span>
+            </div>
+            <div class="flow-arrow" aria-hidden="true">
+              <span>stdio (local)</span>
+              <svg viewBox="0 0 40 16" width="40" height="16" fill="none"><path d="M2 8h34m0 0l-6-5m6 5l-6 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="flow-node flow-node-center">
+              <span class="flow-badge flow-badge-forest" data-i18n="sec_flow_isolated">Sandboxed Read-Only</span>
+              <strong>jurisatlas-mcp</strong>
+              <span data-i18n="sec_flow_node2_sub">7 legal tools · no file access · no telemetry</span>
+            </div>
+            <div class="flow-arrow" aria-hidden="true">
+              <span>HTTPS GET</span>
+              <svg viewBox="0 0 40 16" width="40" height="16" fill="none"><path d="M2 8h34m0 0l-6-5m6 5l-6 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="flow-node">
+              <span class="flow-badge flow-badge-brass" data-i18n="sec_flow_public">Public Official Web</span>
+              <strong data-i18n="sec_flow_node3_title">Official Legal Registries</strong>
+              <span data-i18n="sec_flow_node3_sub">EUR-Lex, legislation.gov.uk, Fedlex, RIS, CourtListener...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audit & Governance Links + Official Domains Allowlist -->
+        <div class="security-bottom-grid">
+          <div class="governance-card">
+            <h3 data-i18n="sec_gov_title">Open Source Audit &amp; Policy Links</h3>
+            <p data-i18n="sec_gov_desc">Review every script, security guarantee, and MIT license file directly on GitHub before approving firm-wide use.</p>
+            <div class="gov-links">
+              <a href="https://github.com/jurisatlas/.github/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" class="gov-link-item">
+                <strong data-i18n="sec_link_security">Security Policy (SECURITY.md)</strong>
+                <span>github.com/jurisatlas/.github/blob/main/SECURITY.md</span>
+              </a>
+              <a href="https://github.com/jurisatlas/jurisatlas-mcp" target="_blank" rel="noopener noreferrer" class="gov-link-item">
+                <strong data-i18n="sec_link_mcp">Unified MCP Source Code (jurisatlas-mcp)</strong>
+                <span>github.com/jurisatlas/jurisatlas-mcp</span>
+              </a>
+              <a href="https://github.com/jurisatlas/cli" target="_blank" rel="noopener noreferrer" class="gov-link-item">
+                <strong data-i18n="sec_link_cli">Visual Setup Wizard Source (cli)</strong>
+                <span>github.com/jurisatlas/cli</span>
+              </a>
+              <a href="https://github.com/jurisatlas/jurisatlas-mcp/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="gov-link-item">
+                <strong data-i18n="sec_link_mit">MIT Open Source License</strong>
+                <span data-i18n="sec_link_mit_sub">Permissive commercial &amp; law-firm use allowed · zero fees</span>
+              </a>
+            </div>
+          </div>
+
+          <details class="domains-card" id="official-domains-details">
+            <summary class="domains-summary">
+              <div>
+                <h3 data-i18n="sec_domains_title">Official Public Domains Allowlist</h3>
+                <p data-i18n="sec_domains_sub">Inspect all public government &amp; court hostnames accessed across the 43 jurisdictions (for firewall/proxy review).</p>
+              </div>
+              <span id="domains-count-badge" class="count-pill"></span>
+            </summary>
+            <div class="domains-body">
+              <input type="search" id="domains-filter-input" class="domains-search" placeholder="Filter domains (e.g., gov.uk, europa.eu, admin.ch)..." />
+              <div id="domains-list" class="domains-list"></div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plain-Language FAQ Accordion -->
+    <section class="section section-alt" id="faq">
+      <div class="container container-narrow">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="faq_kicker">Plain-Language Answers</span>
+          <h2 class="section-title" data-i18n="faq_title">Frequently Asked Questions</h2>
+        </div>
+
+        <div id="faq-list" class="faq-list">
+          <details class="faq-item" open>
+            <summary data-i18n="faq_q1">Will this break my computer?</summary>
+            <div class="faq-answer">
+              <p data-i18n="faq_a1">No. JurisAtlas never asks for administrator permissions, never changes Windows or macOS system settings, and never touches your personal folders. It simply adds a small read-only connector entry to your AI assistant's configuration — after automatically saving a timestamped backup copy of that config file.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq_q2">Why does Windows or macOS show a security warning when running the installer?</summary>
+            <div class="faq-answer">
+              <p data-i18n="faq_a2">JurisAtlas is a free, community-maintained open-source project without a paid commercial code-signing certificate. Both Windows SmartScreen and macOS Gatekeeper display a standard caution popup for any unsigned open-source download. Every line of installer code is public on GitHub for your IT team to inspect, and Claude Desktop users can avoid installers completely by using the .mcpb extension package.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq_q3">How do I uninstall JurisAtlas completely?</summary>
+            <div class="faq-answer">
+              <p data-i18n="faq_a3">Open the visual installer and click "Uninstall / Remove JurisAtlas" (or remove the extension in Claude Desktop → Settings → Extensions). It cleanly removes only JurisAtlas's entry from your AI app's configuration, leaving all of your other settings and extensions untouched.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq_q4">Does it send my client documents anywhere?</summary>
+            <div class="faq-answer">
+              <p data-i18n="faq_a4">No. JurisAtlas has zero permission to read files on your hard drive, and JurisAtlas operates no cloud servers or analytics trackers. Only the legal search query or citation number you ask your AI assistant to verify is sent directly to the relevant public government statute portal or court registry.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq_q5">Is this legal advice?</summary>
+            <div class="faq-answer">
+              <p data-i18n="faq_a5">No. JurisAtlas is an open-source legal research connector that retrieves official public statutes and court decisions to help verify citations and reduce AI hallucinations. It does not provide legal advice, does not create a lawyer–client relationship, and should always be checked against authoritative official gazettes and court records before filing or advising clients.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq_q6">How does MCP work, and can I connect with a direct MCP link or URL?</summary>
+            <div class="faq-answer">
+              <p data-i18n="faq_a6">MCP (Model Context Protocol) acts like a safe, read-only bridge between your AI app and official legal registries. You can connect in four ways: (1) drop the one-click .mcpb extension into Claude Desktop, (2) click our 1-click Cursor or VS Code deep links in Step 3, (3) run the single-file Windows/macOS Visual Setup Wizard or paste the local mcpServers JSON from the Developer drawer (installs straight from GitHub and runs locally), or (4) deploy jurisatlas-mcp on FastMCP Cloud or Render (using the included render.yaml / Dockerfile) to get a live pasteable https://.../mcp URL for ChatGPT Web or Claude Web Connectors.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">JurisAtlas</div>
+        <p class="footer-disclaimer" data-i18n="footer_disclaimer">
+          Free &amp; open-source legal research infrastructure under the MIT License. Connects AI assistants to official public legal registries across 43 jurisdictions. For research support only — not legal advice.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/jurisatlas" target="_blank" rel="noopener noreferrer">GitHub Organization</a>
+        <a href="https://github.com/jurisatlas/jurisatlas-mcp" target="_blank" rel="noopener noreferrer">jurisatlas-mcp</a>
+        <a href="https://github.com/jurisatlas/cli" target="_blank" rel="noopener noreferrer" data-i18n="footer_installer">Visual Installer</a>
+        <a href="https://github.com/jurisatlas/.github/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="footer_security">Security Policy</a>
+        <a href="https://github.com/jurisatlas/jurisatlas-mcp/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="footer_license">MIT License</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 3-Tier Court Hierarchy Modal -->
+  <div id="court-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="court-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="court-modal-title" class="modal-title"></h3>
+        <button type="button" id="court-modal-close" class="icon-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="court-modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" id="court-modal-toggle-select" class="btn btn-primary btn-sm"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
