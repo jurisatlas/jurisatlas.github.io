@@ -432,25 +432,25 @@
       ],
     },
     {
-      id: "nz",
-      code: "NZ",
-      tab_title: { en: "New Zealand Legislation & NZSC", tr: "Yeni Zelanda Mevzuat ve NZSC" },
-      tab_sub: { en: "legislation.govt.nz · Courts of NZ", tr: "legislation.govt.nz · Courts of NZ" },
+      id: "uk",
+      code: "UK",
+      tab_title: { en: "UK Supreme Court Citation Check", tr: "BK Yüksek Mahkeme Atıf Doğrulama" },
+      tab_sub: { en: "[2024] UKSC 12 · National Archives", tr: "[2024] UKSC 12 · Resmî Arşiv" },
       question: {
-        en: "Look up the Contract and Commercial Law Act 2017 on legislation.govt.nz and locate Supreme Court of New Zealand (NZSC) and Court of Appeal (NZCA) decisions.",
-        tr: "legislation.govt.nz üzerinden Contract and Commercial Law Act 2017 metnini getir ve Yeni Zelanda Yüksek Mahkemesi (NZSC) ile Temyiz Mahkemesi (NZCA) kararlarını bul.",
+        en: "Verify the citation [2024] UKSC 12 against official UK court records and check its court level and official source URL.",
+        tr: "[2024] UKSC 12 atfını Birleşik Krallık resmî mahkeme kayıtlarıyla doğrula; mahkeme derecesini ve resmî kaynak bağlantısını göster.",
       },
-      tool_call: 'search_legislation(jurisdiction="nz", query="Contract and Commercial Law Act 2017") + search_case_law("nz")',
+      tool_call: 'verify_citation(jurisdiction="uk", citation="[2024] UKSC 12")',
       status: "VERIFIED_OFFICIAL_RECORD",
-      source_tier: { en: "Official Registry · Parliamentary Counsel Office & Courts of NZ", tr: "Resmî Kayıt · legislation.govt.nz ve Courts of NZ" },
-      court_tier: { en: "Tier 3 (NZSC) + Tier 2 (NZCA / NZHC)", tr: "3. Kademe (NZSC) + 2. Kademe (NZCA / NZHC)" },
+      source_tier: { en: "Official Registry API · The National Archives", tr: "Resmî Kayıt API · The National Archives" },
+      court_tier: { en: "Tier 3 · UK Supreme Court (UKSC)", tr: "3. Kademe · UK Supreme Court (UKSC)" },
       body_html: {
-        en: "<p><strong>Verified against New Zealand Parliamentary Counsel Office and Judicial Decisions Online.</strong></p><ul><li><strong>Statute Record:</strong> <em>Contract and Commercial Law Act 2017</em> retrieved directly from <code>legislation.govt.nz</code>.</li><li><strong>Multi-Tier Case Law:</strong> Searches Supreme Court (<code>NZSC</code>), Court of Appeal (<code>NZCA</code>), High Court (<code>NZHC</code>), and District Court (<code>NZDC</code>) registries.</li><li><strong>Direct Official Citations:</strong> Returns neutral citations and canonical government portal links ready for legal research memos.</li></ul>",
-        tr: "<p><strong>Yeni Zelanda Resmî Mevzuat Portalı ve Judicial Decisions Online üzerinden doğrulandı.</strong></p><ul><li><strong>Mevzuat Kaydı:</strong> <em>Contract and Commercial Law Act 2017</em> doğrudan <code>legislation.govt.nz</code> üzerinden getirilir.</li><li><strong>Çok Kademeli İçtihat:</strong> Yüksek Mahkeme (<code>NZSC</code>), Temyiz Mahkemesi (<code>NZCA</code>), Yüksek Adliye (<code>NZHC</code>) ve Bölge Mahkemesi (<code>NZDC</code>) kayıtlarını tarar.</li><li><strong>Doğrudan Resmî Atıf:</strong> Hukuki inceleme notlarına hazır karar künyesi ve resmî portal bağlantısı sunar.</li></ul>",
+        en: "<p><strong>Citation confirmed in official government repository.</strong> Matched directly in The National Archives <em>Find Case Law</em> XML/Atom API (<code>caselaw.nationalarchives.gov.uk</code>).</p><ul><li><strong>Neutral Citation:</strong> <code>[2024] UKSC 12</code> — United Kingdom Supreme Court (Tier 3)</li><li><strong>Source Tier:</strong> <code>official_registry_api</code> (not a web-search guess)</li><li><strong>Hallucination Guard:</strong> Any unindexed or fabricated citation returns <code>UNCONFIRMED_WEB_MATCH</code> or <code>NOT_FOUND</code> instead of a green verification badge.</li></ul>",
+        tr: "<p><strong>Atıf resmî devlet arşivinde doğrulandı.</strong> The National Archives <em>Find Case Law</em> XML/Atom API (<code>caselaw.nationalarchives.gov.uk</code>) üzerinden doğrudan eşleşti.</p><ul><li><strong>Karar Atfı:</strong> <code>[2024] UKSC 12</code> — Birleşik Krallık Yüksek Mahkemesi (3. Kademe)</li><li><strong>Kaynak Katmanı:</strong> <code>official_registry_api</code> (web tahmini değil)</li><li><strong>Halüsinasyon Koruması:</strong> Resmî dizinde bulunmayan veya uydurma bir atıf yeşil rozet yerine açıkça <code>UNCONFIRMED_WEB_MATCH</code> ya da <code>NOT_FOUND</code> olarak işaretlenir.</li></ul>",
       },
       links: [
-        { label: "legislation.govt.nz", url: "https://www.legislation.govt.nz" },
-        { label: "courtsofnz.govt.nz", url: "https://www.courtsofnz.govt.nz" },
+        { label: "caselaw.nationalarchives.gov.uk/uksc", url: "https://caselaw.nationalarchives.gov.uk/uksc" },
+        { label: "legislation.gov.uk", url: "https://www.legislation.gov.uk" },
       ],
     },
   ];
@@ -579,7 +579,7 @@
     activeDemo: "us",
     activeRegion: "all",
     searchQuery: "",
-    selectedCodes: new Set(["us", "eu", "nz"]),
+    selectedCodes: new Set(),
     activeApp: "claude-desktop",
     modalCode: null,
     domainsFilter: "",
@@ -1045,8 +1045,12 @@
       chipsBar.innerHTML = '<span style="color:var(--amber);font-weight:600">' + escapeHtml(t("setup_none_selected")) + "</span>";
       bodyEl.innerHTML = '<div class="callout-box">' + escapeHtml(t("setup_none_selected")) + "</div>";
       el("dev-config-path").textContent = "—";
-      el("dev-config-code").textContent = "";
-      el("dev-cli-code").textContent = "";
+      el("dev-config-code").textContent = isTrLang
+        ? "// Yapılandırma üretmek için Adım 1'den en az bir yargı çevresi seçin."
+        : "// Select at least one jurisdiction in Step 1 above to generate configuration.";
+      el("dev-cli-code").textContent = isTrLang
+        ? "# Adım 1'den en az bir yargı çevresi seçin (veya Tümünü Seç)."
+        : "# Select at least one jurisdiction in Step 1 above (or click Select All).";
       return;
     }
 
